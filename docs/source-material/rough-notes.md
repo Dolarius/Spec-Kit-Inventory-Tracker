@@ -1,0 +1,22 @@
+# Rough Notes - Restaurant Inventory Tracker
+
+- Main thing: restaurant should stop depending on the spreadsheet.
+- Owner wants to know what is low before service starts, not after someone notices during the rush.
+- Low stock should be very easy to notice.
+- Yellow could mean item is getting close to the low-stock threshold.
+- Red should mean item is already at or below the threshold.
+- Need to decide what "close to threshold" means. Maybe 20% above threshold, but not sure.
+- Admin should have all rights: view, create, edit, delete.
+- Managers should probably create and edit items and stock, but maybe not delete movement history.
+- Lower roles can view or write/edit stock updates, but should not delete important records.
+- Staff can update stock quantities but should not delete items or history.
+- Purchasing mostly needs to see what needs reorder.
+- Movement history should be hard to erase because it is important for accountability.
+- Maybe corrections should be added as a new movement instead of editing old records.
+- Graphs could help visualize the stock inventory.
+- Dashboard idea: low-stock count, total items, recent changes, items used most.
+- App should not feel technical. Kitchen and restaurant staff should understand it quickly.
+- Not sure if stock should ever go negative. Probably no, but maybe show a warning.
+- Waste/spoilage should probably be tracked separately because it matters to the owner.
+- If something is red, maybe the system should show a stronger warning than yellow.
+- Would be useful if the owner can open the app and immediately see what needs attention.
