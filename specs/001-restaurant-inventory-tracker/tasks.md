@@ -18,10 +18,10 @@
 
 **Purpose**: Prepare the existing Next.js App Router scaffold for the inventory tracker without adding app behavior yet.
 
-- [ ] T001 Create planned feature folders in `src/components/inventory/`, `src/domain/`, `src/data/`, `src/types/`, and `src/lib/`
-- [ ] T002 [P] Replace default metadata with Inventory Tracker metadata in `src/app/layout.tsx`
-- [ ] T003 [P] Establish base application styling tokens and responsive shell defaults in `src/app/globals.css`
-- [ ] T004 [P] Create shared class name helper using `clsx` in `src/lib/utils.ts`
+- [X] T001 Create planned feature folders in `src/components/inventory/`, `src/domain/`, `src/data/`, `src/types/`, and `src/lib/`
+- [X] T002 [P] Replace default metadata with Inventory Tracker metadata in `src/app/layout.tsx`
+- [X] T003 [P] Establish base application styling tokens and responsive shell defaults in `src/app/globals.css`
+- [X] T004 [P] Create shared class name helper using `clsx` in `src/lib/utils.ts`
 
 ---
 
@@ -31,13 +31,13 @@
 
 **CRITICAL**: No user story work should begin until this phase is complete.
 
-- [ ] T005 Create domain enums, entity interfaces, and form input types for inventory items, movement reasons, users, roles, dashboard summary, and toast payloads in `src/types/inventory.ts`
-- [ ] T006 [P] Implement stock status calculation with red priority and yellow 20% rule in `src/domain/stock-status.ts`
-- [ ] T007 [P] Implement role permission helpers for Admin, Manager, Staff, and Purchasing in `src/domain/permissions.ts`
-- [ ] T008 [P] Create realistic single-location seed users, inventory items, and starter movements in `src/data/inventory-seed.ts`
-- [ ] T009 Implement inventory item helpers for active filtering, item lookup, status derivation, reorder attention, and dashboard summary in `src/domain/inventory.ts`
-- [ ] T010 Implement stock movement helpers for applying quantity changes, blocking negative stock, creating append-only movement records, and preserving correction history in `src/domain/movements.ts`
-- [ ] T011 Create Zod schemas for item creation/editing and stock movement forms in `src/domain/validation.ts`
+- [X] T005 Create domain enums, entity interfaces, and form input types for inventory items, movement reasons, users, roles, dashboard summary, and toast payloads in `src/types/inventory.ts`
+- [X] T006 [P] Implement stock status calculation with red priority and yellow 20% rule in `src/domain/stock-status.ts`
+- [X] T007 [P] Implement role permission helpers for Admin, Manager, Staff, and Purchasing in `src/domain/permissions.ts`
+- [X] T008 [P] Create realistic single-location seed users, inventory items, and starter movements in `src/data/inventory-seed.ts`
+- [X] T009 Implement inventory item helpers for active filtering, item lookup, status derivation, reorder attention, and dashboard summary in `src/domain/inventory.ts`
+- [X] T010 Implement stock movement helpers for applying quantity changes, blocking negative stock, creating append-only movement records, and preserving correction history in `src/domain/movements.ts`
+- [X] T011 Create Zod schemas for item creation/editing and stock movement forms in `src/domain/validation.ts`
 
 **Checkpoint**: Foundation is ready; user story implementation can now begin.
 
@@ -51,13 +51,13 @@
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create stock status badge component for normal, yellow, and red inventory states in `src/components/inventory/stock-status-badge.tsx`
-- [ ] T013 [P] [US1] Create dashboard summary cards for red count, yellow count, normal count, and total active items in `src/components/inventory/dashboard-summary.tsx`
-- [ ] T014 [P] [US1] Create reorder attention list for active yellow and red items in `src/components/inventory/reorder-attention.tsx`
-- [ ] T015 [P] [US1] Create inventory table/list component showing item name, category, quantity, unit, threshold, and status in `src/components/inventory/inventory-list.tsx`
-- [ ] T016 [US1] Create main client inventory workspace with local seeded state and derived dashboard/list data in `src/components/inventory/inventory-workspace.tsx`
-- [ ] T017 [US1] Replace default landing page with the inventory workspace in `src/app/page.tsx`
-- [ ] T018 [US1] Wire responsive operational layout for dashboard, reorder attention, and inventory list in `src/components/inventory/inventory-workspace.tsx`
+- [X] T012 [P] [US1] Create stock status badge component for normal, yellow, and red inventory states in `src/components/inventory/stock-status-badge.tsx`
+- [X] T013 [P] [US1] Create dashboard summary cards for red count, yellow count, normal count, and total active items in `src/components/inventory/dashboard-summary.tsx`
+- [X] T014 [P] [US1] Create reorder attention list for active yellow and red items in `src/components/inventory/reorder-attention.tsx`
+- [X] T015 [P] [US1] Create inventory table/list component showing item name, category, quantity, unit, threshold, and status in `src/components/inventory/inventory-list.tsx`
+- [X] T016 [US1] Create main client inventory workspace with local seeded state and derived dashboard/list data in `src/components/inventory/inventory-workspace.tsx`
+- [X] T017 [US1] Replace default landing page with the inventory workspace in `src/app/page.tsx`
+- [X] T018 [US1] Wire responsive operational layout for dashboard, reorder attention, and inventory list in `src/components/inventory/inventory-workspace.tsx`
 
 **Checkpoint**: User Story 1 is manually verifiable without stock update, catalog management, role switching, or toast behavior. The role-specific part of the reorder attention acceptance scenario is deferred to User Story 5.
 
@@ -71,13 +71,13 @@
 
 ### Implementation for User Story 2
 
-- [ ] T019 [P] [US2] Create movement reason option metadata and labels in `src/domain/movement-reasons.ts`
-- [ ] T020 [P] [US2] Create stock update form component with reason, quantity/change mode, responsible user, and optional note fields in `src/components/inventory/stock-update-form.tsx`
-- [ ] T021 [P] [US2] Create item-specific movement history component showing quantity change, reason, user, time, and note in `src/components/inventory/movement-history.tsx`
-- [ ] T022 [US2] Integrate stock update submission into local inventory and movement state in `src/components/inventory/inventory-workspace.tsx`
-- [ ] T023 [US2] Apply negative-stock and missing-reason failures from `src/domain/movements.ts` as clear user-facing messages in `src/components/inventory/stock-update-form.tsx`
-- [ ] T024 [US2] Add item selection and item-specific movement history display to the workspace in `src/components/inventory/inventory-workspace.tsx`
-- [ ] T025 [US2] Ensure successful Received, Used, Sold, Wasted, Adjusted, and Returned to stock updates refresh dashboard, inventory list, and movement history in `src/components/inventory/inventory-workspace.tsx`
+- [X] T019 [P] [US2] Create movement reason option metadata and labels in `src/domain/movement-reasons.ts`
+- [X] T020 [P] [US2] Create stock update form component with reason, quantity/change mode, responsible user, and optional note fields in `src/components/inventory/stock-update-form.tsx`
+- [X] T021 [P] [US2] Create item-specific movement history component showing quantity change, reason, user, time, and note in `src/components/inventory/movement-history.tsx`
+- [X] T022 [US2] Integrate stock update submission into local inventory and movement state in `src/components/inventory/inventory-workspace.tsx`
+- [X] T023 [US2] Apply negative-stock and missing-reason failures from `src/domain/movements.ts` as clear user-facing messages in `src/components/inventory/stock-update-form.tsx`
+- [X] T024 [US2] Add item selection and item-specific movement history display to the workspace in `src/components/inventory/inventory-workspace.tsx`
+- [X] T025 [US2] Ensure successful Received, Used, Sold, Wasted, Adjusted, and Returned to stock updates refresh dashboard, inventory list, and movement history in `src/components/inventory/inventory-workspace.tsx`
 
 **Checkpoint**: User Story 2 is manually verifiable with append-only movement accountability and negative-stock blocking.
 
@@ -91,12 +91,12 @@
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create item create/edit form component with React Hook Form and Zod validation in `src/components/inventory/item-form.tsx`
-- [ ] T027 [P] [US3] Add item lifecycle helper for create, edit, delete-if-no-history, and deactivate-if-history behavior in `src/domain/item-lifecycle.ts`
-- [ ] T028 [US3] Add create and edit item flows to the workspace in `src/components/inventory/inventory-workspace.tsx`
-- [ ] T029 [US3] Add role-aware item action controls to inventory rows in `src/components/inventory/inventory-list.tsx`
-- [ ] T030 [US3] Integrate item removal behavior so no-history items are removed and history-bearing items are deactivated/hidden in `src/components/inventory/inventory-workspace.tsx`
-- [ ] T031 [US3] Display inactive/deactivated item context where needed for movement history readability in `src/components/inventory/movement-history.tsx`
+- [X] T026 [P] [US3] Create item create/edit form component with React Hook Form and Zod validation in `src/components/inventory/item-form.tsx`
+- [X] T027 [P] [US3] Add item lifecycle helper for create, edit, delete-if-no-history, and deactivate-if-history behavior in `src/domain/item-lifecycle.ts`
+- [X] T028 [US3] Add create and edit item flows to the workspace in `src/components/inventory/inventory-workspace.tsx`
+- [X] T029 [US3] Add role-aware item action controls to inventory rows in `src/components/inventory/inventory-list.tsx`
+- [X] T030 [US3] Integrate item removal behavior so no-history items are removed and history-bearing items are deactivated/hidden in `src/components/inventory/inventory-workspace.tsx`
+- [X] T031 [US3] Display inactive/deactivated item context where needed for movement history readability in `src/components/inventory/movement-history.tsx`
 
 **Checkpoint**: User Story 3 is manually verifiable while preserving movement history.
 
@@ -110,10 +110,10 @@
 
 ### Implementation for User Story 4
 
-- [ ] T032 [P] [US4] Create recent movement activity component for dashboard-level review in `src/components/inventory/recent-movements.tsx`
-- [ ] T033 [P] [US4] Create Recharts status distribution chart for normal, yellow, and red item counts in `src/components/inventory/status-chart.tsx`
-- [ ] T034 [US4] Add recent movement and status chart sections to the workspace dashboard in `src/components/inventory/inventory-workspace.tsx`
-- [ ] T035 [US4] Ensure dashboard summary, chart counts, reorder attention, and recent movements update after stock changes and item edits in `src/components/inventory/inventory-workspace.tsx`
+- [X] T032 [P] [US4] Create recent movement activity component for dashboard-level review in `src/components/inventory/recent-movements.tsx`
+- [X] T033 [P] [US4] Create Recharts status distribution chart for normal, yellow, and red item counts in `src/components/inventory/status-chart.tsx`
+- [X] T034 [US4] Add recent movement and status chart sections to the workspace dashboard in `src/components/inventory/inventory-workspace.tsx`
+- [X] T035 [US4] Ensure dashboard summary, chart counts, reorder attention, and recent movements update after stock changes and item edits in `src/components/inventory/inventory-workspace.tsx`
 
 **Checkpoint**: User Story 4 is manually verifiable from the dashboard after seeded or manual activity.
 
@@ -127,11 +127,11 @@
 
 ### Implementation for User Story 5
 
-- [ ] T036 [P] [US5] Create role switcher component for Admin, Manager, Staff, and Purchasing users in `src/components/inventory/role-switcher.tsx`
-- [ ] T037 [P] [US5] Create role context summary component explaining active role capabilities through operational labels in `src/components/inventory/role-summary.tsx`
-- [ ] T038 [US5] Integrate role switching into active user state in `src/components/inventory/inventory-workspace.tsx`
-- [ ] T039 [US5] Apply role permission helpers to item actions, stock update access, movement history visibility, and reorder attention emphasis in `src/components/inventory/inventory-workspace.tsx`
-- [ ] T040 [US5] Ensure movement history deletion controls are absent for all roles in `src/components/inventory/movement-history.tsx`
+- [X] T036 [P] [US5] Create role switcher component for Admin, Manager, Staff, and Purchasing users in `src/components/inventory/role-switcher.tsx`
+- [X] T037 [P] [US5] Create role context summary component explaining active role capabilities through operational labels in `src/components/inventory/role-summary.tsx`
+- [X] T038 [US5] Integrate role switching into active user state in `src/components/inventory/inventory-workspace.tsx`
+- [X] T039 [US5] Apply role permission helpers to item actions, stock update access, movement history visibility, and reorder attention emphasis in `src/components/inventory/inventory-workspace.tsx`
+- [X] T040 [US5] Ensure movement history deletion controls are absent for all roles in `src/components/inventory/movement-history.tsx`
 
 **Checkpoint**: User Story 5 is manually verifiable by switching roles without adding authentication.
 
@@ -145,10 +145,10 @@
 
 ### Implementation for User Story 6
 
-- [ ] T041 [P] [US6] Create toast message helper for yellow and red stock transition payloads in `src/domain/toast-notifications.ts`
-- [ ] T042 [US6] Add Sonner toaster provider to the app shell in `src/app/layout.tsx`
-- [ ] T043 [US6] Trigger yellow/red Sonner toasts only after stock update status transitions in `src/components/inventory/inventory-workspace.tsx`
-- [ ] T044 [US6] Prevent duplicate unchanged-status toasts by comparing previous and next stock status in `src/components/inventory/inventory-workspace.tsx`
+- [X] T041 [P] [US6] Create toast message helper for yellow and red stock transition payloads in `src/domain/toast-notifications.ts`
+- [X] T042 [US6] Add Sonner toaster provider to the app shell in `src/app/layout.tsx`
+- [X] T043 [US6] Trigger yellow/red Sonner toasts only after stock update status transitions in `src/components/inventory/inventory-workspace.tsx`
+- [X] T044 [US6] Prevent duplicate unchanged-status toasts by comparing previous and next stock status in `src/components/inventory/inventory-workspace.tsx`
 
 **Checkpoint**: User Story 6 is manually verifiable through stock update transitions.
 
@@ -158,11 +158,11 @@
 
 **Purpose**: Improve consistency, accessibility, manual validation guidance, and traceability across completed stories.
 
-- [ ] T045 [P] Review UI copy for restaurant-friendly terms from the docs in `src/components/inventory/inventory-workspace.tsx`
-- [ ] T046 [P] Add concise implementation comments for non-obvious stock status, movement append-only, negative-stock, and item deactivation rules in `src/domain/stock-status.ts`, `src/domain/movements.ts`, and `src/domain/item-lifecycle.ts`
-- [ ] T047 [P] Update manual validation notes with any implementation-specific owner steps in `specs/001-restaurant-inventory-tracker/quickstart.md`
-- [ ] T048 Check responsive layout, text fit, keyboard access, and color contrast for dashboard, forms, tables, and role controls in `src/app/globals.css` and `src/components/inventory/`
-- [ ] T049 Confirm no database, auth provider, backend persistence, API route, automated test, or out-of-scope integration files were introduced in the repository root and `src/`
+- [X] T045 [P] Review UI copy for restaurant-friendly terms from the docs in `src/components/inventory/inventory-workspace.tsx`
+- [X] T046 [P] Add concise implementation comments for non-obvious stock status, movement append-only, negative-stock, and item deactivation rules in `src/domain/stock-status.ts`, `src/domain/movements.ts`, and `src/domain/item-lifecycle.ts`
+- [X] T047 [P] Update manual validation notes with any implementation-specific owner steps in `specs/001-restaurant-inventory-tracker/quickstart.md`
+- [X] T048 Check responsive layout, text fit, keyboard access, and color contrast for dashboard, forms, tables, and role controls in `src/app/globals.css` and `src/components/inventory/`
+- [X] T049 Confirm no database, auth provider, backend persistence, API route, automated test, or out-of-scope integration files were introduced in the repository root and `src/`
 - [ ] T050 Perform the manual quickstart scenarios in `specs/001-restaurant-inventory-tracker/quickstart.md`
 
 ---
