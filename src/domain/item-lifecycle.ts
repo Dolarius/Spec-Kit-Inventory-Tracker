@@ -12,7 +12,6 @@ export function createInventoryItem(input: ItemFormInput): InventoryItem {
     name: input.name.trim(),
     category: input.category,
     unit: input.unit,
-    currentQuantity: input.currentQuantity,
     lowStockThreshold: input.lowStockThreshold,
     isActive: true,
     createdAt: now,

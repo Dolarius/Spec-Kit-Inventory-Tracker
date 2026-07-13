@@ -499,11 +499,177 @@ Business reason: Recipe costing adds complexity and is not needed to replace spr
 
 ### BRC-059: Multi-Location Inventory Is Future Scope
 
-Status: Future
+Status: Superseded by second major amendment
 
-The MVP supports one restaurant location only.
+The original MVP supported one restaurant location only. The second major
+amendment now requires Main Kitchen and Patio Bar as local/demo inventory
+locations.
 
-Business reason: Multi-location tracking is not needed to validate the first version.
+Business reason: The experiment is now testing how the project absorbs a larger
+domain-model and workflow change after the initial MVP and persistence
+amendment.
+
+## Local Demo Persistence Rules
+
+### BRC-060: Inventory State Should Survive Local Demo Restarts
+
+Status: Confirmed
+
+Inventory state should remain available after a user refreshes the app or
+restarts the local development demo.
+
+Business reason: A tracker that loses changes after refresh or restart is less
+useful for owner review and daily workflow validation.
+
+### BRC-061: Local Persistence Must Preserve Catalog State
+
+Status: Confirmed
+
+Local demo persistence must preserve inventory items, locations,
+location-specific quantities, active or inactive state, item create, edit,
+remove, deactivate, or hide changes, transfers, movement history, submitted
+physical counts, and pending/approved/rejected reconciliations.
+
+Business reason: Catalog changes are part of the restaurant's operational
+inventory state and should not disappear during demo review.
+
+### BRC-062: Local Persistence Must Preserve Movement History
+
+Status: Confirmed
+
+Local demo persistence must preserve Stock Movement history without allowing
+past movements to be deleted, rewritten, or silently collapsed.
+
+Business reason: Movement history is the accountability record, so persistence
+must strengthen trust rather than weaken it.
+
+### BRC-063: Local Persistence Must Not Change Core Business Rules
+
+Status: Confirmed
+
+After persisted state is restored, the same rules must still apply for
+negative stock blocking, item deletion or deactivation, append-only movement
+history, role-aware behavior, stock status, and toast behavior.
+
+Business reason: Persistence should only make demo state durable; it should not
+change how restaurant inventory decisions work.
+
+## Multi-Location Rules
+
+### BRC-065: Quantities Are Location-Specific
+
+Status: Confirmed
+
+Each Inventory Item must track quantity separately for Main Kitchen and Patio
+Bar.
+
+Business reason: The same item can be healthy in one operating area and low in
+another.
+
+### BRC-066: Stock Status Is Location-Specific
+
+Status: Confirmed
+
+Red, yellow, and normal status must be calculated per location using the
+location-specific quantity and the item's threshold.
+
+Business reason: Reorder and restocking decisions depend on where the shortage
+exists.
+
+### BRC-067: Reorder Attention Can Be Reviewed Per Location Or Across All Locations
+
+Status: Confirmed
+
+Purchasing and Manager users should be able to review reorder attention for
+Main Kitchen, Patio Bar, or both locations.
+
+Business reason: Purchasing may need an overall view, while operations may need
+location-specific restocking.
+
+### BRC-068: Transfers Require Manager Or Admin Role
+
+Status: Confirmed
+
+Only Manager and Admin users can transfer stock between locations.
+
+Business reason: Transfers affect two stock records at once and need stronger
+accountability than a simple count submission.
+
+### BRC-069: Transfers Create Linked Movement History
+
+Status: Confirmed
+
+Every transfer must create one source movement and one destination movement
+that are visibly linked as the same transfer.
+
+Business reason: Movement history must explain both sides of the stock move.
+
+### BRC-070: Transfers Cannot Make Source Stock Negative
+
+Status: Confirmed
+
+The system must block any transfer that would make the source location's
+quantity negative.
+
+Business reason: Negative source stock hides operational errors.
+
+### BRC-071: Staff Can Submit Physical Counts
+
+Status: Confirmed
+
+Staff users can submit end-of-day physical counts for an item at a specific
+location.
+
+Business reason: Staff often perform the actual count, but the count should not
+automatically rewrite system stock.
+
+### BRC-072: Count Differences Create Pending Reconciliations
+
+Status: Confirmed
+
+When a submitted physical count differs from expected stock, the system creates
+a pending reconciliation instead of immediately changing quantity.
+
+Business reason: Discrepancies require review while still capturing the
+observed count.
+
+### BRC-073: Staff Must Not Approve Their Own Count
+
+Status: Confirmed
+
+Staff users must not approve their own submitted physical count.
+
+Business reason: The review step is meant to preserve accountability.
+
+### BRC-074: Approved Reconciliations Create Adjustment Movements
+
+Status: Confirmed
+
+Approved reconciliations update the location-specific quantity and create a new
+append-only Adjusted movement.
+
+Business reason: Corrections remain explainable through movement history.
+
+### BRC-075: Rejected Reconciliations Do Not Change Quantity
+
+Status: Confirmed
+
+Rejected reconciliations do not change stock and do not create stock adjustment
+movements.
+
+Business reason: Rejection records the review decision without inventing a
+quantity change.
+
+### BRC-064: Persistence Remains Local Demo Scope
+
+Status: Confirmed
+
+The MVP may use local/demo persistence, but external databases, ORMs, real
+authentication, separate backend services, POS/accounting/supplier
+integrations, automated reordering, and barcode scanning remain out of scope.
+
+Business reason: The amendment improves demo usefulness while preserving the
+MVP's technical restraint.
 
 ## Highest-Priority Open Decisions
 

@@ -6,6 +6,22 @@
 
 **Testing/QA**: Manual owner QA is the default. Do not create automated test tasks or run test suites unless the owner explicitly requests them later.
 
+**Amendment 2026-07-09**: Add local/demo JSON-file persistence for inventory
+state across page refreshes and local development server restarts. This
+amendment allows one minimal Next.js App Router route handler or equivalent
+server-side function for local JSON reads/writes only; external databases,
+ORMs, real authentication, production backend persistence, separate backend
+services, and integrations remain out of scope.
+
+**Amendment 2026-07-10**: Add two local/demo locations, Main Kitchen and Patio
+Bar, with location-specific quantities and stock status, Manager/Admin
+transfers, Staff physical counts, Manager/Admin reconciliation approval or
+rejection, and JSON persistence for locations, location quantities, transfers,
+counts, and reconciliations. External databases, ORMs, real authentication,
+separate backend services, POS/accounting/supplier integrations, automated
+reordering, barcode scanning, multi-tenant support, and production deployment
+infrastructure remain out of scope.
+
 **Organization**: Tasks are grouped by user story to enable independent implementation and manual validation of each story.
 
 ## Format: `[ID] [P?] [Story] Description`
@@ -34,7 +50,7 @@
 - [X] T005 Create domain enums, entity interfaces, and form input types for inventory items, movement reasons, users, roles, dashboard summary, and toast payloads in `src/types/inventory.ts`
 - [X] T006 [P] Implement stock status calculation with red priority and yellow 20% rule in `src/domain/stock-status.ts`
 - [X] T007 [P] Implement role permission helpers for Admin, Manager, Staff, and Purchasing in `src/domain/permissions.ts`
-- [X] T008 [P] Create realistic single-location seed users, inventory items, and starter movements in `src/data/inventory-seed.ts`
+- [X] T008 [P] Create realistic seed users, inventory items, and starter movements in `src/data/inventory-seed.ts`
 - [X] T009 Implement inventory item helpers for active filtering, item lookup, status derivation, reorder attention, and dashboard summary in `src/domain/inventory.ts`
 - [X] T010 Implement stock movement helpers for applying quantity changes, blocking negative stock, creating append-only movement records, and preserving correction history in `src/domain/movements.ts`
 - [X] T011 Create Zod schemas for item creation/editing and stock movement forms in `src/domain/validation.ts`
@@ -154,16 +170,68 @@
 
 ---
 
-## Phase 9: Polish & Cross-Cutting Concerns
+## Phase 9: User Story 7 - Continue Work After Refresh Or Local Restart (Priority: P1)
+
+**Goal**: Owner/Manager can refresh the app or restart the local demo and still see saved catalog changes, current quantities, active/inactive item state, and append-only movement history.
+
+**Manual Validation**: Complete Quickstart Manual Scenario 10: create/edit an item, record a movement, remove one item with history, remove one item without history, refresh, restart the local dev server, and confirm state persists with unchanged business rules.
+
+### Implementation for User Story 7
+
+- [X] T045 [P] [US7] Add inventory snapshot, persistence result, and persistence error types for local/demo state in `src/types/inventory.ts`
+- [X] T046 [P] [US7] Extend Zod validation with inventory snapshot schemas and append-only movement validation helpers in `src/domain/validation.ts`
+- [X] T047 [P] [US7] Create the local persistence directory and initial demo state file seeded from MVP data in `data/inventory-state.json`
+- [X] T048 [US7] Implement server-only local JSON read/write, seed-on-missing, snapshot validation, and safe write behavior in `src/lib/inventory-persistence.ts`
+- [X] T049 [US7] Add a minimal App Router route handler for loading and saving the inventory snapshot in `src/app/api/inventory-state/route.ts`
+- [X] T050 [US7] Update the inventory workspace to load restored local/demo inventory state before falling back to seed data in `src/components/inventory/inventory-workspace.tsx`
+- [X] T051 [US7] Persist stock movements, current quantities, and append-only movement history after successful stock update flows in `src/components/inventory/inventory-workspace.tsx`
+- [X] T052 [US7] Persist item create, edit, delete, deactivate, and hide outcomes after successful catalog actions in `src/components/inventory/inventory-workspace.tsx`
+- [X] T053 [US7] Add user-facing load/save failure handling that leaves quantities and movement history explainable in `src/components/inventory/inventory-workspace.tsx`
+- [X] T054 [US7] Confirm restored state still drives dashboard summary, inventory list, reorder attention, recent movements, role-aware controls, and stock status toasts in `src/components/inventory/inventory-workspace.tsx`
+
+**Checkpoint**: User Story 7 is manually verifiable after refresh and local dev-server restart without adding production persistence or changing existing stock movement, item lifecycle, role, status, or toast rules.
+
+---
+
+## Phase 9B: User Story 8 - Manage Multi-Location Inventory, Transfers, And Counts (Priority: P1)
+
+**Goal**: Users can view Main Kitchen and Patio Bar quantities/status, Manager/Admin users can transfer stock, Staff can submit physical counts, and Manager/Admin users can approve or reject reconciliations.
+
+**Manual Validation**: Complete Quickstart Manual Scenarios 10, 11, 12, and the amended persistence checks in Scenario 13.
+
+### Implementation for User Story 8
+
+- [X] T062 [US8] Update shared inventory types for locations, location quantities, linked transfer movements, physical counts, reconciliations, and expanded snapshots in `src/types/inventory.ts`
+- [X] T063 [P] [US8] Update seed data for Main Kitchen, Patio Bar, location quantities, linked transfer-capable movements, counts, and reconciliations in `src/data/inventory-seed.ts`
+- [X] T064 [P] [US8] Update stock status and inventory derivation helpers for item-location rows, per-location summaries, all-location reorder attention, and location-scoped movement filtering in `src/domain/inventory.ts`
+- [X] T065 [P] [US8] Add transfer and reconciliation permission helpers in `src/domain/permissions.ts`
+- [X] T066 [US8] Update stock movement application to use location-specific quantities and include location snapshots in movement history in `src/domain/movements.ts`
+- [X] T067 [US8] Add transfer workflow helper that blocks negative source stock and creates linked append-only movement pairs in `src/domain/transfers.ts`
+- [X] T068 [US8] Add physical count and reconciliation helper that records counts, creates pending reconciliations, blocks Staff self-approval, and creates approved adjustment movements in `src/domain/reconciliations.ts`
+- [X] T069 [US8] Extend Zod validation and snapshot validation for locations, location quantities, transfer links, physical counts, and reconciliations in `src/domain/validation.ts`
+- [X] T070 [US8] Update local JSON seed snapshot and persistence helper to read/write the expanded snapshot shape in `data/inventory-state.json` and `src/lib/inventory-persistence.ts`
+- [X] T071 [P] [US8] Add a location scope control for Main Kitchen, Patio Bar, and all locations in `src/components/inventory/location-switcher.tsx`
+- [X] T072 [P] [US8] Add Manager/Admin stock transfer form UI in `src/components/inventory/transfer-form.tsx`
+- [X] T073 [P] [US8] Add Staff physical count submission and Manager/Admin reconciliation review UI in `src/components/inventory/reconciliation-panel.tsx`
+- [X] T074 [US8] Update inventory list, reorder attention, dashboard cards, status chart, recent movements, and movement history components to display location-specific quantities/status and transfer linkage in `src/components/inventory/`
+- [X] T075 [US8] Integrate location state, transfer submission, physical count submission, reconciliation review, location-specific toasts, and persistence saves in `src/components/inventory/inventory-workspace.tsx`
+- [X] T076 [US8] Update manual QA notes and traceability for multi-location scenarios in `specs/001-restaurant-inventory-tracker/quickstart.md`
+
+**Checkpoint**: User Story 8 is manually verifiable with two locations, linked transfer movement history, count reconciliation, and local/demo persistence.
+
+---
+
+## Phase 10: Polish & Cross-Cutting Concerns
 
 **Purpose**: Improve consistency, accessibility, manual validation guidance, and traceability across completed stories.
 
-- [X] T045 [P] Review UI copy for restaurant-friendly terms from the docs in `src/components/inventory/inventory-workspace.tsx`
-- [X] T046 [P] Add concise implementation comments for non-obvious stock status, movement append-only, negative-stock, and item deactivation rules in `src/domain/stock-status.ts`, `src/domain/movements.ts`, and `src/domain/item-lifecycle.ts`
-- [X] T047 [P] Update manual validation notes with any implementation-specific owner steps in `specs/001-restaurant-inventory-tracker/quickstart.md`
-- [X] T048 Check responsive layout, text fit, keyboard access, and color contrast for dashboard, forms, tables, and role controls in `src/app/globals.css` and `src/components/inventory/`
-- [X] T049 Confirm no database, auth provider, backend persistence, API route, automated test, or out-of-scope integration files were introduced in the repository root and `src/`
-- [ ] T050 Perform the manual quickstart scenarios in `specs/001-restaurant-inventory-tracker/quickstart.md`
+- [X] T055 [P] Review UI copy for restaurant-friendly terms from the docs in `src/components/inventory/inventory-workspace.tsx`
+- [X] T056 [P] Add concise implementation comments for non-obvious stock status, movement append-only, negative-stock, and item deactivation rules in `src/domain/stock-status.ts`, `src/domain/movements.ts`, and `src/domain/item-lifecycle.ts`
+- [X] T057 [P] Update manual validation notes with any implementation-specific owner steps in `specs/001-restaurant-inventory-tracker/quickstart.md`
+- [X] T058 Check responsive layout, text fit, keyboard access, and color contrast for dashboard, forms, tables, and role controls in `src/app/globals.css` and `src/components/inventory/`
+- [X] T059 Confirm no database, auth provider, backend persistence, API route, automated test, or out-of-scope integration files were introduced in the repository root and `src/` before the 2026-07-09 persistence amendment
+- [ ] T060 Perform the manual quickstart scenarios in `specs/001-restaurant-inventory-tracker/quickstart.md`
+- [X] T061 Confirm the persistence amendment introduced only local/demo JSON-file persistence and no external database, ORM, real authentication, production backend persistence, separate backend service, POS/accounting/supplier integration, automated reordering, barcode scanning, or automated test suite in `specs/001-restaurant-inventory-tracker/quickstart.md`
 
 ---
 
@@ -179,7 +247,8 @@
 - **Phase 6 US4**: Depends on US1 and US2 for dashboard data and movement activity.
 - **Phase 7 US5**: Depends on Foundational and integrates across US1-US4 controls.
 - **Phase 8 US6**: Depends on US2 stock update flow.
-- **Phase 9 Polish**: Depends on all desired user stories being complete.
+- **Phase 9 US7**: Depends on US1 through US6 because persistence must preserve existing workspace, movement, catalog, role, status, and toast behavior.
+- **Phase 10 Polish**: Depends on all desired user stories being complete.
 
 ### User Story Dependencies
 
@@ -189,6 +258,7 @@
 - **US4 (P2)**: Depends on movement data from US2 for recent activity.
 - **US5 (P3)**: Cross-cuts controls and visibility; best after core workflows exist.
 - **US6 (P3)**: Depends on stock update transitions from US2.
+- **US7 (P1 amendment)**: Depends on US1 through US6 implementation because it persists and restores their shared inventory state without changing their business rules.
 
 ### Parallel Opportunities
 
@@ -199,7 +269,8 @@
 - In US3, T026-T027 can run in parallel before workspace integration.
 - In US4, T032-T033 can run in parallel before dashboard integration.
 - In US5, T036-T037 can run in parallel before role-state integration.
-- Polish tasks T045-T047 can run in parallel.
+- In US7, T045-T047 can run in parallel before persistence helper and route integration.
+- Polish tasks T055-T057 can run in parallel.
 
 ---
 
@@ -227,6 +298,14 @@ Task: "T032 [US4] Create recent movement activity component in src/components/in
 Task: "T033 [US4] Create Recharts status distribution chart in src/components/inventory/status-chart.tsx"
 ```
 
+## Parallel Example: User Story 7
+
+```bash
+Task: "T045 [US7] Add inventory snapshot and persistence result types in src/types/inventory.ts"
+Task: "T046 [US7] Extend Zod validation with snapshot schemas in src/domain/validation.ts"
+Task: "T047 [US7] Create initial local demo state file in data/inventory-state.json"
+```
+
 ---
 
 ## Implementation Strategy
@@ -245,7 +324,8 @@ Task: "T033 [US4] Create Recharts status distribution chart in src/components/in
 3. Add User Story 4 for recent activity and chart summary.
 4. Add User Story 5 for role-aware controls.
 5. Add User Story 6 for stock status toasts.
-6. Run Phase 9 manual validation and scope checks.
+6. Add User Story 7 for local/demo persistence across refresh and local restart.
+7. Run Phase 10 manual validation and scope checks.
 
 ### Manual QA Only
 
@@ -258,5 +338,6 @@ Task: "T033 [US4] Create Recharts status distribution chart in src/components/in
 ## Notes
 
 - Tasks are intentionally downstream of `spec.md`, `plan.md`, `data-model.md`, `contracts/ui-contracts.md`, and `quickstart.md`.
-- Do not implement database persistence, real authentication, backend persistence, API routes, POS/accounting/supplier integrations, barcode scanning, automated reordering, or automated tests in this MVP.
+- Do not implement external database persistence, ORM-backed persistence, real authentication, production backend persistence, a backend service separate from the Next.js app, POS/accounting/supplier integrations, barcode scanning, automated reordering, or automated tests in this MVP.
+- The only allowed server-side persistence surface for the amendment is the minimal local/demo JSON-file read/write route or equivalent server-side function described in `plan.md`.
 - Preserve explicit assumptions and future open questions from `spec.md`; do not silently resolve them during implementation.

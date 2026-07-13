@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 2,
+  "locations": [
+    {
+      "id": "loc-main",
+      "name": "Main Kitchen"
+    },
+    {
+      "id": "loc-patio",
+      "name": "Patio Bar"
+    }
+  ],
+  "items": [
+    {
+      "id": "item-tomatoes",
+      "name": "Tomatoes",
+      "category": "Ingredient",
+      "unit": "kg",
+      "lowStockThreshold": 10,
+      "isActive": true,
+      "createdAt": "2026-07-07T07:30:00.000Z",
+      "updatedAt": "2026-07-09T15:04:28.394Z"
+    },
+    {
+      "id": "item-mozzarella",
+      "name": "Mozzarella",
+      "category": "Ingredient",
+      "unit": "kg",
+      "lowStockThreshold": 10,
+      "isActive": true,
+      "createdAt": "2026-07-07T07:35:00.000Z",
+      "updatedAt": "2026-07-09T15:05:06.757Z"
+    },
+    {
+      "id": "item-flour",
+      "name": "Flour",
+      "category": "Raw material",
+      "unit": "kg",
+      "lowStockThreshold": 15,
+      "isActive": true,
+      "createdAt": "2026-07-07T07:40:00.000Z",
+      "updatedAt": "2026-07-07T07:40:00.000Z"
+    },
+    {
+      "id": "item-water",
+      "name": "Bottled water",
+      "category": "Beverage",
+      "unit": "bottles",
+      "lowStockThreshold": 80,
+      "isActive": true,
+      "createdAt": "2026-07-07T07:45:00.000Z",
+      "updatedAt": "2026-07-07T07:45:00.000Z"
+    },
+    {
+      "id": "item-boxes",
+      "name": "Takeout boxes",
+      "category": "Consumable",
+      "unit": "pieces",
+      "lowStockThreshold": 100,
+      "isActive": true,
+      "createdAt": "2026-07-07T07:50:00.000Z",
+      "updatedAt": "2026-07-07T07:50:00.000Z"
+    },
+    {
+      "id": "item-cleaner",
+      "name": "Cleaning spray",
+      "category": "Cleaning supply",
+      "unit": "pieces",
+      "lowStockThreshold": 4,
+      "isActive": true,
+      "createdAt": "2026-07-07T07:55:00.000Z",
+      "updatedAt": "2026-07-07T07:55:00.000Z"
+    }
+  ],
+  "locationQuantities": [
+    {
+      "itemId": "item-tomatoes",
+      "locationId": "loc-main",
+      "currentQuantity": 17.97,
+      "updatedAt": "2026-07-09T15:04:28.394Z"
+    },
+    {
+      "itemId": "item-tomatoes",
+      "locationId": "loc-patio",
+      "currentQuantity": 6,
+      "updatedAt": "2026-07-07T07:30:00.000Z"
+    },
+    {
+      "itemId": "item-mozzarella",
+      "locationId": "loc-main",
+      "currentQuantity": 22,
+      "updatedAt": "2026-07-09T15:05:06.757Z"
+    },
+    {
+      "itemId": "item-mozzarella",
+      "locationId": "loc-patio",
+      "currentQuantity": 4,
+      "updatedAt": "2026-07-07T07:35:00.000Z"
+    },
+    {
+      "itemId": "item-flour",
+      "locationId": "loc-main",
+      "currentQuantity": 42,
+      "updatedAt": "2026-07-07T14:05:00.000Z"
+    },
+    {
+      "itemId": "item-flour",
+      "locationId": "loc-patio",
+      "currentQuantity": 8,
+      "updatedAt": "2026-07-07T07:40:00.000Z"
+    },
+    {
+      "itemId": "item-water",
+      "locationId": "loc-main",
+      "currentQuantity": 100,
+      "updatedAt": "2026-07-13T08:40:09.225Z"
+    },
+    {
+      "itemId": "item-water",
+      "locationId": "loc-patio",
+      "currentQuantity": 34,
+      "updatedAt": "2026-07-07T07:45:00.000Z"
+    },
+    {
+      "itemId": "item-boxes",
+      "locationId": "loc-main",
+      "currentQuantity": 60,
+      "updatedAt": "2026-07-13T08:38:41.527Z"
+    },
+    {
+      "itemId": "item-boxes",
+      "locationId": "loc-patio",
+      "currentQuantity": 158,
+      "updatedAt": "2026-07-13T08:38:41.527Z"
+    },
+    {
+      "itemId": "item-cleaner",
+      "locationId": "loc-main",
+      "currentQuantity": 5,
+      "updatedAt": "2026-07-07T07:55:00.000Z"
+    },
+    {
+      "itemId": "item-cleaner",
+      "locationId": "loc-patio",
+      "currentQuantity": 2,
+      "updatedAt": "2026-07-07T07:55:00.000Z"
+    }
+  ],
+  "movements": [
+    {
+      "id": "mov-1783932009225-s0hbko",
+      "itemId": "item-water",
+      "locationId": "loc-main",
+      "itemNameSnapshot": "Bottled water",
+      "locationNameSnapshot": "Main Kitchen",
+      "quantityChange": 4,
+      "quantityBefore": 96,
+      "quantityAfter": 100,
+      "reason": "Adjusted",
+      "responsibleUserId": "user-admin",
+      "responsibleUserName": "Alex Owner",
+      "timestamp": "2026-07-13T08:40:09.225Z",
+      "note": "It's actually 100 and not 96",
+      "reconciliationId": "rec-1783931975970-p557pf"
+    },
+    {
+      "id": "mov-1783931921527-68mv22",
+      "itemId": "item-boxes",
+      "locationId": "loc-main",
+      "itemNameSnapshot": "Takeout boxes",
+      "locationNameSnapshot": "Main Kitchen",
+      "quantityChange": -50,
+      "quantityBefore": 110,
+      "quantityAfter": 60,
+      "reason": "Adjusted",
+      "responsibleUserId": "user-manager",
+      "responsibleUserName": "Mara Manager",
+      "timestamp": "2026-07-13T08:38:41.527Z",
+      "note": "Do more",
+      "transferId": "transfer-1783931921527-71nti8",
+      "relatedMovementId": "mov-1783931921527-qu4ngr"
+    },
+    {
+      "id": "mov-1783931921527-qu4ngr",
+      "itemId": "item-boxes",
+      "locationId": "loc-patio",
+      "itemNameSnapshot": "Takeout boxes",
+      "locationNameSnapshot": "Patio Bar",
+      "quantityChange": 50,
+      "quantityBefore": 108,
+      "quantityAfter": 158,
+      "reason": "Adjusted",
+      "responsibleUserId": "user-manager",
+      "responsibleUserName": "Mara Manager",
+      "timestamp": "2026-07-13T08:38:41.527Z",
+      "note": "Do more",
+      "transferId": "transfer-1783931921527-71nti8",
+      "relatedMovementId": "mov-1783931921527-68mv22"
+    },
+    {
+      "id": "mov-1783931893859-sa30it",
+      "itemId": "item-boxes",
+      "locationId": "loc-main",
+      "itemNameSnapshot": "Takeout boxes",
+      "locationNameSnapshot": "Main Kitchen",
+      "quantityChange": -60,
+      "quantityBefore": 170,
+      "quantityAfter": 110,
+      "reason": "Adjusted",
+      "responsibleUserId": "user-manager",
+      "responsibleUserName": "Mara Manager",
+      "timestamp": "2026-07-13T08:38:13.856Z",
+      "note": "Fill supply of Patio Bar from Main Kitchen",
+      "transferId": "transfer-1783931893859-ngzynd",
+      "relatedMovementId": "mov-1783931893859-j1j8wf"
+    },
+    {
+      "id": "mov-1783931893859-j1j8wf",
+      "itemId": "item-boxes",
+      "locationId": "loc-patio",
+      "itemNameSnapshot": "Takeout boxes",
+      "locationNameSnapshot": "Patio Bar",
+      "quantityChange": 60,
+      "quantityBefore": 48,
+      "quantityAfter": 108,
+      "reason": "Adjusted",
+      "responsibleUserId": "user-manager",
+      "responsibleUserName": "Mara Manager",
+      "timestamp": "2026-07-13T08:38:13.856Z",
+      "note": "Fill supply of Patio Bar from Main Kitchen",
+      "transferId": "transfer-1783931893859-ngzynd",
+      "relatedMovementId": "mov-1783931893859-sa30it"
+    },
+    {
+      "id": "mov-1783609506757-2e7pwq",
+      "itemId": "item-mozzarella",
+      "locationId": "loc-main",
+      "itemNameSnapshot": "Mozzarella",
+      "locationNameSnapshot": "Main Kitchen",
+      "quantityChange": 10,
+      "quantityBefore": 12,
+      "quantityAfter": 22,
+      "reason": "Received",
+      "responsibleUserId": "user-manager",
+      "responsibleUserName": "Mara Manager",
+      "timestamp": "2026-07-09T15:05:06.757Z",
+      "note": "Restock on mozza"
+    },
+    {
+      "id": "mov-1783609468395-9iljvx",
+      "itemId": "item-tomatoes",
+      "locationId": "loc-main",
+      "itemNameSnapshot": "Tomatoes",
+      "locationNameSnapshot": "Main Kitchen",
+      "quantityChange": 9.97,
+      "quantityBefore": 8,
+      "quantityAfter": 17.97,
+      "reason": "Received",
+      "responsibleUserId": "user-manager",
+      "responsibleUserName": "Mara Manager",
+      "timestamp": "2026-07-09T15:04:28.394Z",
+      "note": "Restock on tomatoes"
+    },
+    {
+      "id": "mov-001",
+      "itemId": "item-tomatoes",
+      "locationId": "loc-main",
+      "itemNameSnapshot": "Tomatoes",
+      "locationNameSnapshot": "Main Kitchen",
+      "quantityChange": -4,
+      "quantityBefore": 12,
+      "quantityAfter": 8,
+      "reason": "Used",
+      "responsibleUserId": "user-staff",
+      "responsibleUserName": "Ion Staff",
+      "timestamp": "2026-07-07T10:15:00.000Z",
+      "note": "Morning prep"
+    },
+    {
+      "id": "mov-002",
+      "itemId": "item-water",
+      "locationId": "loc-main",
+      "itemNameSnapshot": "Bottled water",
+      "locationNameSnapshot": "Main Kitchen",
+      "quantityChange": -24,
+      "quantityBefore": 120,
+      "quantityAfter": 96,
+      "reason": "Sold",
+      "responsibleUserId": "user-manager",
+      "responsibleUserName": "Mara Manager",
+      "timestamp": "2026-07-07T12:20:00.000Z"
+    },
+    {
+      "id": "mov-003",
+      "itemId": "item-flour",
+      "locationId": "loc-main",
+      "itemNameSnapshot": "Flour",
+      "locationNameSnapshot": "Main Kitchen",
+      "quantityChange": 20,
+      "quantityBefore": 22,
+      "quantityAfter": 42,
+      "reason": "Received",
+      "responsibleUserId": "user-manager",
+      "responsibleUserName": "Mara Manager",
+      "timestamp": "2026-07-07T14:05:00.000Z",
+      "note": "Supplier delivery"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "transfer-1783931921527-71nti8",
+      "itemId": "item-boxes",
+      "sourceLocationId": "loc-main",
+      "destinationLocationId": "loc-patio",
+      "quantity": 50,
+      "responsibleUserId": "user-manager",
+      "responsibleUserName": "Mara Manager",
+      "timestamp": "2026-07-13T08:38:41.527Z",
+      "note": "Do more"
+    },
+    {
+      "id": "transfer-1783931893859-ngzynd",
+      "itemId": "item-boxes",
+      "sourceLocationId": "loc-main",
+      "destinationLocationId": "loc-patio",
+      "quantity": 60,
+      "responsibleUserId": "user-manager",
+      "responsibleUserName": "Mara Manager",
+      "timestamp": "2026-07-13T08:38:13.856Z",
+      "note": "Fill supply of Patio Bar from Main Kitchen"
+    }
+  ],
+  "physicalCounts": [
+    {
+      "id": "count-1783931975970-5ps29y",
+      "itemId": "item-water",
+      "locationId": "loc-main",
+      "expectedQuantity": 96,
+      "countedQuantity": 100,
+      "submittedByUserId": "user-manager",
+      "submittedByUserName": "Mara Manager",
+      "submittedAt": "2026-07-13T08:39:35.970Z",
+      "note": "It's actually 100 and not 96"
+    },
+    {
+      "id": "count-001",
+      "itemId": "item-water",
+      "locationId": "loc-patio",
+      "expectedQuantity": 36,
+      "countedQuantity": 34,
+      "submittedByUserId": "user-staff",
+      "submittedByUserName": "Ion Staff",
+      "submittedAt": "2026-07-07T21:10:00.000Z",
+      "note": "End-of-day patio bar count"
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "rec-1783931975970-p557pf",
+      "physicalCountId": "count-1783931975970-5ps29y",
+      "itemId": "item-water",
+      "locationId": "loc-main",
+      "expectedQuantity": 96,
+      "countedQuantity": 100,
+      "adjustmentQuantity": 4,
+      "status": "Approved",
+      "submittedByUserId": "user-manager",
+      "reviewedByUserId": "user-admin",
+      "reviewedByUserName": "Alex Owner",
+      "reviewedAt": "2026-07-13T08:40:09.225Z",
+      "movementId": "mov-1783932009225-s0hbko",
+      "note": "It's actually 100 and not 96"
+    },
+    {
+      "id": "rec-001",
+      "physicalCountId": "count-001",
+      "itemId": "item-water",
+      "locationId": "loc-patio",
+      "expectedQuantity": 36,
+      "countedQuantity": 34,
+      "adjustmentQuantity": -2,
+      "status": "Pending",
+      "submittedByUserId": "user-staff",
+      "note": "Review patio water count variance"
+    }
+  ],
+  "updatedAt": "2026-07-13T08:40:09.246Z"
+}

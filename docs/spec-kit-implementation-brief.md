@@ -47,9 +47,11 @@ Build the MVP of a restaurant inventory tracker as a usable web application.
 The implementation should focus on the core business value:
 
 - Track restaurant inventory items.
-- Show current quantities and units.
-- Show low-stock status with yellow and red states.
+- Show current quantities and units per location.
+- Show low-stock status with yellow and red states per location.
 - Allow stock updates with reasons.
+- Allow Manager/Admin transfers between Main Kitchen and Patio Bar.
+- Allow Staff end-of-day physical counts and Manager/Admin reconciliation.
 - Create movement history for every stock change.
 - Show who changed stock and why.
 - Provide a dashboard that highlights items needing attention.
@@ -83,14 +85,41 @@ Use the libraries in a way that supports the MVP without overcomplicating the ap
 
 ## Data And Persistence
 
-For the first implementation, mock/local sample data is acceptable.
+For the first implementation, mock/local sample data is acceptable as an
+initial seed.
 
-Do not introduce database, authentication provider, ORM, or backend persistence unless explicitly requested later.
+Amendment 2026-07-09: the MVP should now persist demo inventory state between
+page refreshes and local development server restarts. Use a local JSON file as
+the persistence store for this demo requirement.
+
+Persist:
+
+- Inventory items
+- Restaurant locations
+- Location-specific quantities
+- Active/inactive item state
+- Item create, edit, remove, deactivate, and hide changes
+- Stock transfer history
+- Stock movement history
+- Submitted physical counts
+- Pending, approved, and rejected reconciliations
+
+This is explicitly local/demo persistence, not production database
+persistence. The implementation may add a minimal Next.js server-side route or
+equivalent server-side function only for reading and writing the local JSON
+file.
+
+Do not introduce database, authentication provider, ORM, production backend
+persistence, or a backend service separate from the Next.js app unless
+explicitly requested later.
 
 The app should still model the business behavior clearly, even with mock data:
 
 - Inventory items should have realistic categories, quantities, units, and thresholds.
 - Stock movements should appear as real history entries.
+- Location-specific quantities should be realistic for Main Kitchen and Patio Bar.
+- Transfer movement pairs should be visibly linked in history.
+- Reconciliation approvals should create adjustment movement history; rejections should not.
 - Role behavior should be represented clearly enough for MVP demonstration.
 - Toast notifications should trigger from meaningful stock status changes.
 
@@ -117,11 +146,13 @@ The MVP should include the following user-facing areas:
 2. Inventory item list
 3. Low-stock / reorder attention view or dashboard section
 4. Stock update flow
-5. Movement history view
-6. Item create/edit flow
-7. Role-aware controls or role simulation
-8. Toast notification behavior for yellow/red transitions
-9. Basic chart or visual summary
+5. Stock transfer flow
+6. End-of-day count and reconciliation flow
+7. Movement history view
+8. Item create/edit flow
+9. Role-aware controls or role simulation
+10. Toast notification behavior for yellow/red transitions
+11. Basic chart or visual summary
 
 The app does not need a marketing landing page. The first screen should be the usable inventory tracker experience.
 
@@ -130,8 +161,8 @@ The app does not need a marketing landing page. The first screen should be the u
 The dashboard should help a restaurant user answer:
 
 - What needs attention right now?
-- Which items are red?
-- Which items are yellow?
+- Which items are red at each location?
+- Which items are yellow at each location?
 - What changed recently?
 - Is inventory generally healthy or risky?
 
@@ -147,9 +178,10 @@ Use charts only where they clarify inventory status. Good chart candidates inclu
 
 The inventory list should show practical restaurant inventory information:
 
+- Location
 - Item name
 - Category
-- Current quantity
+- Current quantity at that location
 - Unit
 - Low-stock threshold
 - Stock status
@@ -181,15 +213,15 @@ Movement reasons should include at least:
 
 ## Stock Status Behavior
 
-Implement red status as:
+Implement red status per location as:
 
-- Current quantity is at or below the low-stock threshold.
+- Location-specific current quantity is at or below the low-stock threshold.
 
-Implement yellow status using a clear assumption if the exact calculation is not otherwise decided.
+Implement yellow status per location using a clear assumption if the exact calculation is not otherwise decided.
 
 Recommended assumption:
 
-- Yellow means current quantity is above the low-stock threshold but within 20% of that threshold.
+- Yellow means location-specific current quantity is above the low-stock threshold but within 20% of that threshold.
 
 Red must take priority over yellow.
 
@@ -209,6 +241,22 @@ Expected behavior:
 
 If dashboard-load toast behavior is unclear, prefer triggering toasts after stock update actions only.
 
+## Transfers And Reconciliations
+
+Transfers and count reconciliation are local/demo MVP workflows, not
+integration workflows.
+
+- Manager/Admin users may transfer stock between Main Kitchen and Patio Bar.
+- Transfers create one source movement and one destination movement linked by a transfer identifier.
+- Source negative stock is blocked.
+- Staff users may submit end-of-day physical counts per item and location.
+- Submitted counts do not immediately change quantity.
+- Count differences create pending reconciliations.
+- Manager/Admin users may approve or reject pending reconciliations.
+- Staff users must not approve their own submitted count.
+- Approved reconciliations create Adjusted movement history and update location-specific quantity.
+- Rejected reconciliations do not change quantity and do not create adjustment movements.
+
 ## Role Behavior
 
 Represent the following roles:
@@ -221,8 +269,8 @@ Represent the following roles:
 MVP expectations:
 
 - Admin has broad control, subject to movement history trust rules.
-- Manager can manage inventory and stock updates.
-- Staff can view inventory and record stock updates.
+- Manager can manage inventory, stock updates, transfers, and reconciliation review.
+- Staff can view inventory, record stock updates, and submit physical counts.
 - Staff cannot delete inventory items or movement history.
 - Purchasing can review reorder attention items.
 
@@ -254,7 +302,8 @@ Do not implement the following unless explicitly requested later:
 - Supplier purchase orders
 - Automated reordering
 - AI demand forecasting
-- Multi-location inventory
+- Multi-tenant support
+- Production deployment infrastructure
 - Recipe costing
 - Expiration tracking
 - Batch or lot tracking
@@ -262,6 +311,7 @@ Do not implement the following unless explicitly requested later:
 - Offline mode
 - Real authentication
 - Database persistence
+- Production backend persistence
 
 ## Quality Expectations
 

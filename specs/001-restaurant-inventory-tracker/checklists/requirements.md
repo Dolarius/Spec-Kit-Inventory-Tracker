@@ -2,6 +2,7 @@
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-07-07
+**Last Updated**: 2026-07-09
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -34,5 +35,9 @@
 - Open business decisions are captured in the spec's Open Questions section and
   have MVP assumptions where needed so planning can proceed without silently
   resolving them in implementation.
+- The 2026-07-09 local/demo persistence amendment adds a manually verifiable
+  user story, functional requirements, edge cases, success criteria, and source
+  traceability without changing the existing stock movement, item lifecycle,
+  role, stock status, or toast business rules.
 - Manual validation is used instead of automated test planning per the project
   constitution.

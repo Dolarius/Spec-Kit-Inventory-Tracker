@@ -1,4 +1,5 @@
 import type { StockMovement } from "@/types/inventory";
+import { formatMovementTime } from "@/lib/date-format";
 
 export function RecentMovements({ movements }: { movements: StockMovement[] }) {
   return (
@@ -10,10 +11,11 @@ export function RecentMovements({ movements }: { movements: StockMovement[] }) {
             <div className="min-w-0">
               <p className="truncate font-medium">{movement.itemNameSnapshot}</p>
               <p className="text-sm text-[var(--muted)]">
-                {movement.reason} · {movement.responsibleUserName}
+                {movement.locationNameSnapshot} · {movement.reason} · {movement.responsibleUserName}
+                {movement.transferId ? " · linked transfer" : ""}
               </p>
             </div>
-            <p className="shrink-0 text-sm text-[var(--muted)]">{new Date(movement.timestamp).toLocaleTimeString()}</p>
+            <p className="shrink-0 text-sm text-[var(--muted)]">{formatMovementTime(movement.timestamp)}</p>
           </div>
         ))}
       </div>

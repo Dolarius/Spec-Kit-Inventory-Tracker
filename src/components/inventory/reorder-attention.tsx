@@ -14,11 +14,11 @@ export function ReorderAttention({ items }: { items: InventoryItemWithStatus[] }
       ) : (
         <div className="space-y-3">
           {items.map((item) => (
-            <div key={item.id} className="flex items-center justify-between gap-3 rounded-md bg-[var(--surface-strong)] p-3">
+            <div key={item.rowId} className="flex items-center justify-between gap-3 rounded-md bg-[var(--surface-strong)] p-3">
               <div className="min-w-0">
                 <p className="truncate font-medium">{item.name}</p>
                 <p className="text-sm text-[var(--muted)]">
-                  {item.currentQuantity} {item.unit} / threshold {item.lowStockThreshold}
+                  {item.locationName} · {item.currentQuantity} {item.unit} / threshold {item.lowStockThreshold}
                 </p>
               </div>
               <StockStatusBadge status={item.status} />

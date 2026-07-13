@@ -512,9 +512,10 @@ The system does not need supplier purchase order workflows in the MVP.
 
 ### FR-072: Multi-Location Inventory Not Required
 
-Status: Deferred
+Status: Superseded by second major amendment
 
-The system does not need multi-location inventory in the MVP.
+The original MVP did not require multi-location inventory. The second major
+amendment now requires two local/demo locations: Main Kitchen and Patio Bar.
 
 ### FR-073: Recipe Costing Not Required
 
@@ -533,6 +534,131 @@ The system does not need expiration tracking in the MVP.
 Status: Deferred
 
 The system does not need a dedicated mobile app in the MVP.
+
+## Local Demo Persistence
+
+### FR-076: Persist MVP Inventory State Locally
+
+Status: Required
+
+The system must preserve MVP inventory state between page refreshes and local development server restarts.
+
+Preserved state must include:
+
+- Inventory Items
+- Current stock quantities
+- Active or inactive item state
+- Item creation, editing, removal, deactivation, or hiding changes
+- Stock Movement history
+- Restaurant Locations
+- Location-specific quantities
+- Stock transfer history
+- Submitted physical counts
+- Pending, approved, and rejected reconciliations
+
+### FR-077: Preserve Movement History Append-Only Behavior During Persistence
+
+Status: Required
+
+Persisted movement history must remain append-only. Reloading or restarting the local demo must not remove, rewrite, or silently collapse prior Stock Movement entries.
+
+### FR-078: Preserve Business Rules After Reload
+
+Status: Required
+
+After persisted state is restored, the system must continue to enforce the same business rules for negative stock blocking, item deletion or deactivation, role-aware behavior, stock status calculation, and toast behavior.
+
+### FR-079: Keep Persistence Local To The Demo
+
+Status: Required
+
+Persistence must remain local to the MVP demo. The system must not require an external database, ORM, real authentication, separate backend service, POS integration, accounting integration, supplier integration, automated reordering, or barcode scanning to preserve MVP inventory state.
+
+## Multi-Location Amendment
+
+### FR-080: Support Two Restaurant Locations
+
+Status: Required
+
+The system must support Main Kitchen and Patio Bar as the two MVP restaurant locations.
+
+### FR-081: Track Quantities Per Location
+
+Status: Required
+
+Inventory quantities must be location-specific. The same Inventory Item may have different quantities at Main Kitchen and Patio Bar.
+
+### FR-082: Calculate Stock Status Per Location
+
+Status: Required
+
+Red, yellow, and normal stock status must be calculated from the location-specific quantity and the item's low-stock threshold.
+
+### FR-083: Show Reorder Attention Per Location And Across All Locations
+
+Status: Required
+
+Purchasing users and Managers must be able to review reorder attention for each location and across all locations.
+
+### FR-084: Transfer Stock Between Locations
+
+Status: Required
+
+Manager and Admin users must be able to transfer stock from one location to another.
+
+### FR-085: Transfer Creates Linked Movements
+
+Status: Required
+
+A transfer must decrease the source location, increase the destination location, and create two visibly linked append-only Stock Movement entries.
+
+### FR-086: Block Negative Source Stock For Transfers
+
+Status: Required
+
+The system must block transfers that would make the source location quantity negative.
+
+### FR-087: Submit End-Of-Day Physical Counts
+
+Status: Required
+
+Staff users must be able to submit end-of-day physical counts for an item at a specific location.
+
+### FR-088: Physical Counts Do Not Immediately Change Quantity
+
+Status: Required
+
+Submitting a physical count must not immediately change the location-specific stock quantity.
+
+### FR-089: Create Pending Reconciliations For Count Differences
+
+Status: Required
+
+If a physical count differs from expected stock, the system must create a pending reconciliation adjustment.
+
+### FR-090: Approve Or Reject Reconciliations
+
+Status: Required
+
+Manager and Admin users must be able to approve or reject pending reconciliations.
+
+### FR-091: Prevent Staff Self-Approval
+
+Status: Required
+
+Staff users must not approve their own submitted physical count.
+
+### FR-092: Approved Reconciliations Adjust Stock With Movement History
+
+Status: Required
+
+Approved reconciliations must update the location-specific quantity and create append-only Adjusted movement history.
+
+### FR-093: Rejected Reconciliations Do Not Adjust Stock
+
+Status: Required
+
+Rejected reconciliations must not change quantity and must not create stock adjustment movements.
 
 ## Highest-Priority Open Functional Decisions
 

@@ -1,4 +1,4 @@
-import type { InventoryItem, StockStatus } from "@/types/inventory";
+import type { StockStatus } from "@/types/inventory";
 
 export function calculateStockStatus(
   currentQuantity: number,
@@ -16,8 +16,8 @@ export function calculateStockStatus(
   return "Normal";
 }
 
-export function getItemStatus(item: Pick<InventoryItem, "currentQuantity" | "lowStockThreshold">) {
-  return calculateStockStatus(item.currentQuantity, item.lowStockThreshold);
+export function getItemStatus(currentQuantity: number, lowStockThreshold: number) {
+  return calculateStockStatus(currentQuantity, lowStockThreshold);
 }
 
 export function isAttentionStatus(status: StockStatus) {

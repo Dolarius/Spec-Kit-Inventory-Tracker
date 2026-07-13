@@ -74,12 +74,12 @@ Examples may include flour, cheese, meat, vegetables, beverages, takeout packagi
 
 ## MVP Scope
 
-The first version should focus on single-location restaurant inventory tracking.
+The amended MVP should focus on local/demo inventory tracking for Main Kitchen and Patio Bar.
 
 The MVP should include:
 
 1. Product or item catalog
-2. Current stock levels
+2. Current stock levels per location
 3. Basic units of measure
 4. Manual stock updates
 5. Stock movement history
@@ -98,7 +98,7 @@ The MVP should exclude:
 3. Supplier purchase orders
 4. AI forecasting
 5. Dedicated mobile app
-6. Multi-location inventory
+6. Multi-tenant or production multi-site infrastructure
 7. Advanced batch, lot, or expiration tracking
 8. Recipe costing
 9. Point-of-sale integration
@@ -128,14 +128,14 @@ The first version should avoid complex restaurant features such as POS integrati
 
 The following early rules should be refined in the Business Rules Catalog:
 
-1. Each inventory item should have a current stock quantity.
+1. Each inventory item should have a current stock quantity per location.
 2. Each inventory item may have a low-stock threshold.
 3. Items at or below their low-stock threshold should be visible as needing attention.
 4. Every stock quantity change should create a movement history record.
 5. Each movement should record the responsible user, timestamp, item, quantity change, and reason.
 6. Manual adjustments should require a reason.
 7. Staff should not be able to reduce stock below zero unless the business explicitly allows negative stock.
-8. In the MVP, inventory is tracked for one restaurant location.
+8. In the amended MVP, inventory is tracked for Main Kitchen and Patio Bar.
 
 ## Success Criteria
 
@@ -149,7 +149,7 @@ The MVP is successful if a restaurant can:
 
 ## Assumptions
 
-1. The first version is for one restaurant location.
+1. The amended MVP supports two local/demo locations: Main Kitchen and Patio Bar.
 2. The restaurant has multiple staff roles, but a small team may assign several roles to the same person.
 3. Inventory updates are entered manually in the MVP.
 4. The product is web-based and intended to be built with React / Next.js.

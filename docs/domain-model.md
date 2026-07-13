@@ -8,28 +8,26 @@ This is a business-level domain model, not a database schema. It does not prescr
 
 ## Domain Summary
 
-The Inventory Tracker helps a single-location restaurant understand what inventory it has, what needs attention, and why stock quantities changed.
+The Inventory Tracker helps a restaurant with two operating locations understand what inventory it has, what needs attention, and why stock quantities changed.
 
-The central concept is the Inventory Item. Each item has a current quantity, a unit of measure, a low-stock threshold, and a stock status. Quantity changes are explained through Stock Movements. Users perform those movements according to their role.
+The central concept is the Inventory Item. Each item has a unit of measure and a low-stock threshold, while current quantity and stock status are tracked per Restaurant Location. Quantity changes are explained through Stock Movements. Users perform those movements according to their role.
 
 ## Core Domain Concepts
 
 ### Restaurant Location
 
-A Restaurant Location represents the physical restaurant using the inventory tracker.
+A Restaurant Location represents a physical stock area using the inventory tracker.
 
-For the MVP, the system supports one restaurant location only.
+For the second major amendment, the MVP supports two restaurant locations:
 
-Examples:
-
-- Main restaurant
-- Kitchen stockroom
-- Bar storage, if treated as part of the same restaurant location
+- Main Kitchen
+- Patio Bar
 
 Notes:
 
-- Multi-location inventory is future scope.
-- The MVP does not need transfer behavior between locations.
+- Inventory quantities and stock status are location-specific.
+- Multi-tenant support is still out of scope.
+- Production multi-site infrastructure is still out of scope.
 
 ### Inventory Item
 
@@ -53,7 +51,18 @@ Business meaning:
 
 - Inventory Items are the main things staff view, update, and monitor.
 - Each Inventory Item should be recognizable to restaurant staff.
-- An Inventory Item may become low, near-low, or normal based on its current quantity and threshold.
+- An Inventory Item may become low, near-low, or normal at each location based on that location's current quantity and the item's threshold.
+
+### Location Inventory
+
+Location Inventory is the quantity of one Inventory Item at one Restaurant Location.
+
+Business meaning:
+
+- The same item can exist in Main Kitchen and Patio Bar with different quantities.
+- Stock status is calculated from the location-specific quantity.
+- Reorder attention can be reviewed for one location or across all locations.
+- Location Inventory should not change silently; any quantity change still needs Stock Movement history.
 
 ### Item Category
 
@@ -101,19 +110,36 @@ Example:
 
 ### Stock Quantity
 
-Stock Quantity is the current amount of an Inventory Item available in the restaurant inventory.
+Stock Quantity is the current amount of an Inventory Item available at a specific Restaurant Location.
 
 Business meaning:
 
-- This is the number staff and managers look at to understand current stock.
+- This is the number staff and managers look at to understand current stock at Main Kitchen, Patio Bar, or both.
 - Stock Quantity should not change silently.
 - Stock Quantity should be explainable through Stock Movements.
 
 Example:
 
-- Tomatoes: 8 kg
-- Takeout boxes: 80 pieces
-- House wine: 10 bottles
+- Main Kitchen tomatoes: 8 kg
+- Patio Bar bottled water: 32 bottles
+- Main Kitchen takeout boxes: 80 pieces
+
+### Inventory State Snapshot
+
+An Inventory State Snapshot is the current local/demo record of the MVP's
+inventory state.
+
+Business meaning:
+
+- It represents the Inventory Items, Restaurant Locations, location-specific
+  quantities, active or inactive item state, Stock Movement history,
+  submitted physical counts, and pending/approved/rejected reconciliations
+  available during MVP review.
+- It should survive page refreshes and local development server restarts.
+- It is a local/demo concept, not a production database model.
+- Restoring it must not change the business meaning of Stock Movements,
+  append-only history, item deactivation, negative-stock blocking, role-aware
+  behavior, stock status, or toast behavior.
 
 ### Low-Stock Threshold
 
@@ -153,13 +179,13 @@ Open question:
 
 ### Stock Movement
 
-A Stock Movement is a recorded explanation for a change in Stock Quantity.
+A Stock Movement is a recorded explanation for a change in location-specific Stock Quantity.
 
 Business meaning:
 
-- Every stock quantity change should create a Stock Movement.
+- Every stock quantity change should create a Stock Movement for the affected location.
 - Stock Movements are the main source of accountability.
-- A Stock Movement should explain what changed, why it changed, who changed it, and when.
+- A Stock Movement should explain what changed, where it changed, why it changed, who changed it, and when.
 
 Examples:
 
@@ -168,6 +194,40 @@ Examples:
 - Wasted 1 kg lettuce
 - Adjusted flour from physical count
 - Sold 6 bottles of water
+
+### Stock Transfer
+
+A Stock Transfer moves quantity for the same Inventory Item from one Restaurant Location to another.
+
+Business meaning:
+
+- Transfers are allowed for Manager and Admin users.
+- A transfer decreases the source location and increases the destination location.
+- Negative stock is blocked at the source location.
+- A transfer creates two append-only Stock Movement entries, one for the source and one for the destination.
+- The two movement entries should be visibly linked as one transfer.
+
+### Physical Count
+
+A Physical Count is an end-of-day count submitted by Staff for an item at a specific location.
+
+Business meaning:
+
+- The submitted count records what Staff physically observed.
+- Submitting a count does not immediately change stock quantity.
+- If the physical count differs from expected stock, the system creates a pending reconciliation.
+- Physical counts support accountability without giving Staff unilateral correction approval.
+
+### Reconciliation
+
+A Reconciliation is the Manager/Admin review of a submitted Physical Count discrepancy.
+
+Business meaning:
+
+- Pending reconciliations can be approved or rejected by Manager/Admin users.
+- Staff users must not approve their own submitted count.
+- Approved reconciliations create an append-only Adjusted movement and update location-specific quantity.
+- Rejected reconciliations do not change stock quantity and do not create stock adjustment movements.
 
 ### Movement Reason
 

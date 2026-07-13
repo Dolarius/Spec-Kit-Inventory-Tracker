@@ -6,8 +6,8 @@ import { StockStatusBadge } from "./stock-status-badge";
 interface InventoryListProps {
   items: InventoryItemWithStatus[];
   activeRole: Role;
-  selectedItemId?: string;
-  onSelectItem: (itemId: string) => void;
+  selectedRowId?: string;
+  onSelectItem: (itemId: string, locationId: string) => void;
   onEditItem: (item: InventoryItemWithStatus) => void;
   onRemoveItem: (itemId: string) => void;
 }
@@ -15,7 +15,7 @@ interface InventoryListProps {
 export function InventoryList({
   items,
   activeRole,
-  selectedItemId,
+  selectedRowId,
   onSelectItem,
   onEditItem,
   onRemoveItem,
@@ -31,6 +31,7 @@ export function InventoryList({
         <table className="w-full min-w-[760px] border-collapse text-left text-sm">
           <thead className="bg-[var(--surface-strong)] text-xs uppercase text-[var(--muted)]">
             <tr>
+              <th className="px-4 py-3">Location</th>
               <th className="px-4 py-3">Item</th>
               <th className="px-4 py-3">Category</th>
               <th className="px-4 py-3">Quantity</th>
@@ -42,14 +43,15 @@ export function InventoryList({
           <tbody>
             {items.map((item) => (
               <tr
-                key={item.id}
-                className={selectedItemId === item.id ? "bg-emerald-50/70" : "border-t border-[var(--border)]"}
+                key={item.rowId}
+                className={selectedRowId === item.rowId ? "bg-emerald-50/70" : "border-t border-[var(--border)]"}
               >
+                <td className="px-4 py-3 text-[var(--muted)]">{item.locationName}</td>
                 <td className="px-4 py-3">
                   <button
                     type="button"
                     className="text-left font-medium text-[var(--foreground)] hover:text-[var(--accent)]"
-                    onClick={() => onSelectItem(item.id)}
+                    onClick={() => onSelectItem(item.id, item.locationId)}
                   >
                     {item.name}
                   </button>

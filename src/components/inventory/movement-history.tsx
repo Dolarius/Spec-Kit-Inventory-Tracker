@@ -1,4 +1,5 @@
 import type { InventoryItem, StockMovement } from "@/types/inventory";
+import { formatMovementDateTime } from "@/lib/date-format";
 
 interface MovementHistoryProps {
   movements: StockMovement[];
@@ -32,7 +33,7 @@ export function MovementHistory({ movements, selectedItem, inactiveItems }: Move
                 <div>
                   <h3 className="font-medium">{movement.itemNameSnapshot}</h3>
                   <p className="text-sm text-[var(--muted)]">
-                    {movement.reason} by {movement.responsibleUserName}
+                    {movement.locationNameSnapshot} · {movement.reason} by {movement.responsibleUserName}
                   </p>
                 </div>
                 <p className={movement.quantityChange >= 0 ? "font-semibold text-emerald-700" : "font-semibold text-red-700"}>
@@ -41,8 +42,18 @@ export function MovementHistory({ movements, selectedItem, inactiveItems }: Move
                 </p>
               </div>
               <p className="mt-2 text-sm text-[var(--muted)]">
-                {movement.quantityBefore} → {movement.quantityAfter} · {new Date(movement.timestamp).toLocaleString()}
+                {movement.quantityBefore} → {movement.quantityAfter} · {formatMovementDateTime(movement.timestamp)}
               </p>
+              {movement.transferId && (
+                <p className="mt-2 text-xs font-medium text-[var(--accent)]">
+                  Linked transfer {movement.transferId}
+                </p>
+              )}
+              {movement.reconciliationId && (
+                <p className="mt-2 text-xs font-medium text-[var(--accent)]">
+                  Reconciliation {movement.reconciliationId}
+                </p>
+              )}
               {movement.note && <p className="mt-2 text-sm">{movement.note}</p>}
             </article>
           ))}

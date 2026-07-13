@@ -2,6 +2,16 @@
 
 This guide is for owner-led manual QA of the Restaurant Inventory Tracker MVP. Automated tests are intentionally not part of the default MVP workflow.
 
+The 2026-07-09 persistence amendment adds local/demo state preservation across
+page refreshes and local development server restarts. Manual QA should confirm
+that persisted state remains aligned with the same movement history, item
+lifecycle, role, stock status, and toast rules.
+
+The 2026-07-10 second major amendment adds Main Kitchen and Patio Bar,
+location-specific quantities/status, transfers, physical count submissions,
+and reconciliation review. Manual QA should confirm these workflows remain
+local/demo only and persist through refresh/restart.
+
 ## Prerequisites
 
 - Node/npm dependencies installed for the repo.
@@ -10,6 +20,8 @@ This guide is for owner-led manual QA of the Restaurant Inventory Tracker MVP. A
   - `specs/001-restaurant-inventory-tracker/plan.md`
   - `specs/001-restaurant-inventory-tracker/data-model.md`
   - `specs/001-restaurant-inventory-tracker/contracts/ui-contracts.md`
+- If validating persistence after previous manual runs, note that existing
+  local/demo inventory state may already reflect earlier owner changes.
 
 ## Run Locally
 
@@ -35,7 +47,7 @@ The owner remains responsible for the manual scenarios below.
 1. Open the app.
 2. Confirm the first screen is the usable inventory tracker experience.
 3. Verify the dashboard or first-view summary shows red items, yellow items, recent movement activity, and overall stock attention.
-4. Verify the inventory list shows item name, category, quantity, unit, low-stock threshold, and stock status.
+4. Verify the inventory list shows location, item name, category, quantity, unit, low-stock threshold, and stock status.
 
 **Expected**: Red/yellow items can be identified from the first screen or inventory list in under 30 seconds.
 
@@ -113,4 +125,74 @@ The owner remains responsible for the manual scenarios below.
 1. Review the dashboard visual summary.
 2. Compare chart/status counts with the visible inventory list.
 
-**Expected**: The visual summary shows item counts by Normal, Yellow, and Red status and helps explain inventory risk without a spreadsheet.
+**Expected**: The visual summary shows item-location counts by Normal, Yellow, and Red status and helps explain inventory risk without a spreadsheet.
+
+## Manual Scenario 10: Multi-Location Inventory
+
+1. Open the app.
+2. Review Main Kitchen inventory.
+3. Review Patio Bar inventory.
+4. Review all locations together.
+5. Find the same item at both locations.
+
+**Expected**: The same item can show different quantities and red/yellow/normal
+status per location. Reorder attention can be reviewed for Main Kitchen, Patio
+Bar, and all locations.
+
+## Manual Scenario 11: Transfer Stock Between Locations
+
+1. Switch to Manager or Admin role.
+2. Choose an item with enough source quantity.
+3. Transfer stock from Main Kitchen to Patio Bar or from Patio Bar to Main Kitchen.
+4. Review both location quantities.
+5. Review recent movement history.
+6. Attempt a transfer that would make the source quantity negative.
+
+**Expected**: A successful transfer decreases source quantity, increases
+destination quantity, and creates two visibly linked movement entries. A
+negative-source transfer is blocked and creates no movements.
+
+## Manual Scenario 12: Physical Counts And Reconciliation
+
+1. Switch to Staff role.
+2. Submit an end-of-day physical count for an item and location that differs
+   from expected stock.
+3. Confirm stock quantity does not immediately change.
+4. Switch to Manager or Admin role.
+5. Approve one pending reconciliation.
+6. Submit or find another pending reconciliation and reject it.
+7. Review movement history.
+
+**Expected**: Count differences create pending reconciliations. Approval updates
+location-specific quantity and creates one Adjusted movement. Rejection does
+not change quantity and does not create an adjustment movement. Staff cannot
+approve their own submitted count.
+
+## Manual Scenario 13: Local Demo Persistence
+
+1. Start the app with `npm run dev`.
+2. Switch to Manager or Admin role.
+3. Create a new item with a recognizable name, quantity, unit, category, and
+   low-stock threshold.
+4. Record at least one stock movement for that item.
+5. Edit the item name, category, unit, or threshold.
+6. Remove one item with movement history and confirm it is deactivated or
+   hidden rather than hard-deleted.
+7. Remove one item without movement history and confirm it is deleted.
+8. Refresh the browser page.
+9. Confirm the created/edited item, current quantities, item removal outcomes,
+   and movement history still reflect the saved changes.
+10. Stop the local dev server.
+11. Start the app again with `npm run dev`.
+12. Open the app and repeat the same checks.
+
+13. Confirm locations, location-specific quantities, transfer movement links,
+    physical counts, and reconciliation statuses also survive refresh and local
+    dev-server restart.
+
+**Expected**: Inventory items, locations, location-specific quantities,
+active/inactive item state, catalog changes, transfer history, movement
+history, physical counts, and reconciliations survive one refresh and one local
+dev server restart. Restored state does not duplicate movement history and
+still enforces negative-stock blocking, item deletion/deactivation rules,
+role-aware behavior, stock status logic, and toast behavior.

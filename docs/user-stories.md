@@ -28,7 +28,7 @@ Acceptance Criteria:
 - The item includes a recognizable name.
 - The item includes a category.
 - The item includes a unit of measure.
-- The item includes a current quantity.
+- The item includes starting quantities for the supported locations.
 - The item includes a low-stock threshold.
 - The item appears in the inventory list after creation.
 
@@ -42,7 +42,7 @@ As a restaurant user, I want to view the inventory list so that I can understand
 Acceptance Criteria:
 
 - Users can see inventory items in a list.
-- Each item shows name, category, current quantity, unit, threshold, and stock status.
+- Each item shows name, category, location-specific current quantity, unit, threshold, and stock status.
 - Yellow and red stock states are visually distinguishable.
 - Users can identify items that need attention without scanning a spreadsheet.
 
@@ -410,7 +410,7 @@ As a Purchasing user, I want to see items needing reorder attention so that I ca
 Acceptance Criteria:
 
 - Purchasing can view yellow and red items.
-- Purchasing can see current quantity, unit, and threshold.
+- Purchasing can see current quantity, unit, threshold, and location.
 - Purchasing does not need supplier purchase order functionality in the MVP.
 
 ## Epic 8: MVP Boundaries
@@ -454,6 +454,108 @@ Acceptance Criteria:
 - Staff can record stock movement without excessive fields.
 - The app uses restaurant-friendly language.
 - The MVP avoids advanced features that are not needed for daily tracking.
+
+### US-031: Continue Work After Refresh Or Local Restart
+
+Status: MVP
+Role: Owner / Manager
+
+As a Manager, I want inventory changes to remain after a page refresh or local
+demo restart so that MVP review reflects real tracking behavior instead of a
+temporary screen state.
+
+Acceptance Criteria:
+
+- Item create, edit, remove, deactivate, and hide changes remain available
+  after refreshing the app.
+- Stock quantity changes remain available after refreshing the app.
+- Movement history remains available after refreshing the app.
+- The same inventory state remains available after stopping and restarting the
+  local demo.
+- Local persistence does not require an external database, separate backend
+  service, real authentication, POS/accounting/supplier integration, automated
+  reordering, or barcode scanning.
+
+## Epic 9: Multi-Location Operations
+
+### US-032: View Inventory By Location
+
+Status: MVP
+Role: Staff / Manager / Admin / Purchasing
+
+As a restaurant user, I want to view inventory for Main Kitchen and Patio Bar
+so that I can understand stock risk where it actually exists.
+
+Acceptance Criteria:
+
+- Users can see Main Kitchen and Patio Bar as supported locations.
+- Inventory quantities are shown per location.
+- The same item may show different quantities and stock statuses at different locations.
+- Red, yellow, and normal stock status are calculated per location.
+
+### US-033: Review Reorder Attention By Location Or Across All Locations
+
+Status: MVP
+Role: Purchasing / Manager / Admin
+
+As a Purchasing user, I want reorder attention by location and across all
+locations so that I can plan restocking without missing location-specific risk.
+
+Acceptance Criteria:
+
+- Purchasing users can review red and yellow items for Main Kitchen.
+- Purchasing users can review red and yellow items for Patio Bar.
+- Purchasing users can review red and yellow items across both locations.
+- Reorder attention remains informational and does not create purchase orders.
+
+### US-034: Transfer Stock Between Locations
+
+Status: MVP
+Role: Manager / Admin
+
+As a Manager, I want to transfer stock between Main Kitchen and Patio Bar so
+that one location can be restocked from another without losing accountability.
+
+Acceptance Criteria:
+
+- Manager/Admin users can choose an item, source location, destination location, quantity, and optional note.
+- Transfers decrease source quantity and increase destination quantity.
+- Transfers are blocked if the source quantity would become negative.
+- Each transfer creates two append-only movement entries.
+- The source and destination movement entries are visibly linked as one transfer.
+- Staff and Purchasing users cannot perform transfers.
+
+### US-035: Submit End-Of-Day Physical Counts
+
+Status: MVP
+Role: Staff
+
+As a Staff user, I want to submit end-of-day physical counts by location so
+that discrepancies are captured without immediately changing stock.
+
+Acceptance Criteria:
+
+- Staff can choose item, location, physical count, and optional note.
+- Submitting a count does not immediately change stock quantity.
+- If the submitted count matches expected stock, no adjustment movement is created.
+- If the submitted count differs from expected stock, a pending reconciliation is created.
+
+### US-036: Approve Or Reject Reconciliations
+
+Status: MVP
+Role: Manager / Admin
+
+As a Manager, I want to approve or reject pending count reconciliations so that
+stock corrections remain reviewed and accountable.
+
+Acceptance Criteria:
+
+- Manager/Admin users can approve pending reconciliations.
+- Manager/Admin users can reject pending reconciliations.
+- Staff users cannot approve their own submitted count.
+- Approved reconciliations update location-specific quantity and create append-only Adjusted movement history.
+- Rejected reconciliations do not change quantity and do not create stock adjustment movements.
+- Pending, approved, and rejected reconciliation records persist across refresh and local demo restart.
 
 ## Open Story Decisions
 

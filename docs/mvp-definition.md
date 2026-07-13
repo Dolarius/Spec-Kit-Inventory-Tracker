@@ -8,7 +8,7 @@ The MVP is intentionally focused on business value rather than technical impleme
 
 ## MVP Statement
 
-The MVP is a single-location restaurant inventory tracker that helps staff maintain an item catalog, update stock manually, record every stock change with a reason and user, see current stock levels, and identify items that need reordering.
+The MVP is now a two-location restaurant inventory tracker that helps staff maintain an item catalog, update stock manually, transfer stock between Main Kitchen and Patio Bar, submit end-of-day physical counts, record every approved quantity change with a reason and user, see current stock levels per location, and identify items that need reordering.
 
 The first version should be manual but accountable. It does not need automation, integrations, forecasting, or advanced restaurant operations. It needs to make inventory easier to understand and harder to change without explanation.
 
@@ -18,8 +18,8 @@ The MVP should prove that a restaurant can replace its basic inventory spreadshe
 
 The restaurant should be able to answer practical operational questions such as:
 
-- What do we currently have in stock?
-- Which items are running low?
+- What do we currently have in stock at Main Kitchen and Patio Bar?
+- Which items are running low at each location?
 - What changed since the last inventory check?
 - Who changed a quantity?
 - Why was stock increased or decreased?
@@ -37,6 +37,8 @@ Users must be able to create and maintain an item catalog for ingredients, raw m
 
 Users must be able to enter and view the current stock quantity for each item. The system should make the current quantity easy to see because this is the main replacement for spreadsheet-based tracking.
 
+Quantities are now location-specific for Main Kitchen and Patio Bar.
+
 ### Set Low-Stock Threshold
 
 Users must be able to define a low-stock threshold for each item. When the current quantity reaches or falls below that threshold, the item should be visible as needing attention.
@@ -48,6 +50,19 @@ Users must be able to increase stock when new items are received. This may repre
 ### Decrease Stock
 
 Users must be able to decrease stock when items are used, sold, wasted, spoiled, damaged, or manually corrected.
+
+### Transfer Stock Between Locations
+
+Manager and Admin users must be able to move stock from Main Kitchen to Patio
+Bar or from Patio Bar to Main Kitchen. Transfers must create linked movement
+history for both locations and must not make the source location negative.
+
+### Submit And Reconcile End-Of-Day Counts
+
+Staff users must be able to submit end-of-day physical counts per item and
+location. Count differences create pending reconciliations. Manager/Admin users
+can approve or reject pending reconciliations, and approved reconciliations
+create adjustment movement history.
 
 ### Record Stock Change Reason
 
@@ -72,7 +87,7 @@ The MVP should include the following business-facing features:
 1. Item catalog
 2. Item categories such as ingredients, beverages, consumables, and products for sale
 3. Units of measure such as kilograms, grams, liters, bottles, pieces, and cases
-4. Current stock level per item
+4. Current stock level per item per location
 5. Low-stock threshold per item
 6. Manual stock adjustment
 7. Stock movement log
@@ -93,16 +108,30 @@ The following capabilities are intentionally excluded from the MVP:
 4. Supplier purchase orders
 5. Automated reordering
 6. AI demand forecasting
-7. Multi-location inventory
+7. Multi-tenant or production multi-site infrastructure
 8. Recipe costing
 9. Expiration tracking
 10. Batch or lot tracking
 11. Dedicated mobile app
 12. Offline mode
 13. Automated supplier ordering
-14. Advanced approval workflows
+14. Production approval workflows beyond local/demo count reconciliation
 
 These features may be useful later, but they should not be required to prove the first version. The MVP should work without external integrations.
+
+## Local Demo Persistence In MVP
+
+The MVP should preserve inventory changes between page refreshes and local
+development server restarts so the demo behaves more like a usable daily
+tracker.
+
+This persistence is limited to local/demo state. It should preserve inventory
+items, locations, location-specific quantities, active or inactive item state,
+catalog changes, transfer history, stock movement history, submitted physical
+counts, and pending/approved/rejected reconciliations.
+
+This amendment does not make production database persistence, external
+services, or advanced integrations part of the MVP.
 
 ## User Roles In MVP
 
@@ -164,23 +193,27 @@ Specific success criteria:
 
 1. Staff can enter and maintain inventory items without using a spreadsheet.
 2. Staff can update stock quantities and provide a reason for each change.
-3. A manager can see which items are at or below their low-stock threshold.
+3. A manager can see which items are at or below their low-stock threshold per location.
 4. A manager can trace stock changes by item, date, user, action, and reason.
 5. The system prevents unexplained quantity changes.
 6. The system helps the restaurant avoid running out of critical ingredients or consumables.
 7. The restaurant can understand current inventory status from the app without needing to inspect a separate spreadsheet.
+8. Inventory changes remain available after refreshing the app or restarting the local demo.
+9. A Manager/Admin can transfer stock between Main Kitchen and Patio Bar with linked movement history.
+10. Staff can submit end-of-day counts, and Manager/Admin users can approve or reject reconciliation adjustments.
 
 ## Assumptions
 
 The MVP is based on the following assumptions:
 
-1. The first version supports one restaurant location.
+1. The amended MVP supports two local/demo restaurant locations: Main Kitchen and Patio Bar.
 2. Manual inventory updates are acceptable for the MVP.
 3. Users are willing to enter stock changes from a web app.
 4. The app does not need to connect to POS, supplier, or accounting systems in the first version.
 5. The restaurant values accountability and low-stock visibility more than automation in version 1.
 6. A small restaurant may have one person filling multiple roles.
 7. Inventory can be useful even if it is not yet connected to recipes, sales data, or supplier purchase orders.
+8. Local/demo persistence is enough for the amendment; production database persistence is still not required.
 
 ## Deferred Questions
 

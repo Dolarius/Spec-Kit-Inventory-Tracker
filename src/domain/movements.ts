@@ -1,25 +1,35 @@
 import type {
   InventoryItem,
   InventoryUser,
+  LocationInventory,
   MovementApplyResult,
+  RestaurantLocation,
   StockMovement,
   StockMovementInput,
 } from "@/types/inventory";
 import { getItemStatus } from "./stock-status";
+import { getQuantity, upsertLocationQuantity } from "./inventory";
 
-function createId(prefix: string) {
+export function createId(prefix: string) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 export function applyStockMovement(
   items: InventoryItem[],
+  locations: RestaurantLocation[],
+  locationQuantities: LocationInventory[],
   input: StockMovementInput,
   responsibleUser: InventoryUser | undefined,
 ): MovementApplyResult {
   const item = items.find((candidate) => candidate.id === input.itemId);
+  const location = locations.find((candidate) => candidate.id === input.locationId);
 
   if (!item) {
     return { ok: false, message: "Choose an inventory item before recording stock." };
+  }
+
+  if (!location) {
+    return { ok: false, message: "Choose a location before recording stock." };
   }
 
   if (!responsibleUser) {
@@ -34,7 +44,8 @@ export function applyStockMovement(
     return { ok: false, message: "Enter a non-zero quantity change." };
   }
 
-  const quantityAfter = item.currentQuantity + input.quantityChange;
+  const quantityBefore = getQuantity(locationQuantities, item.id, location.id);
+  const quantityAfter = quantityBefore + input.quantityChange;
 
   if (quantityAfter < 0) {
     return {
@@ -43,20 +54,23 @@ export function applyStockMovement(
     };
   }
 
-  // Movement history is append-only for the MVP; corrections are new movements.
   const now = new Date().toISOString();
-  const updatedItem: InventoryItem = {
-    ...item,
+  const nextQuantity: LocationInventory = {
+    itemId: item.id,
+    locationId: location.id,
     currentQuantity: quantityAfter,
     updatedAt: now,
   };
 
+  // Movement history is append-only for the MVP; corrections are new movements.
   const movement: StockMovement = {
     id: createId("mov"),
     itemId: item.id,
+    locationId: location.id,
     itemNameSnapshot: item.name,
+    locationNameSnapshot: location.name,
     quantityChange: input.quantityChange,
-    quantityBefore: item.currentQuantity,
+    quantityBefore,
     quantityAfter,
     reason: input.reason,
     responsibleUserId: responsibleUser.id,
@@ -67,9 +81,9 @@ export function applyStockMovement(
 
   return {
     ok: true,
-    item: updatedItem,
+    locationQuantities: upsertLocationQuantity(locationQuantities, nextQuantity),
     movement,
-    previousStatus: getItemStatus(item),
-    nextStatus: getItemStatus(updatedItem),
+    previousStatus: getItemStatus(quantityBefore, item.lowStockThreshold),
+    nextStatus: getItemStatus(quantityAfter, item.lowStockThreshold),
   };
 }

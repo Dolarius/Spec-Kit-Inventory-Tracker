@@ -18,7 +18,7 @@ export function StatusChart({ summary }: { summary: DashboardSummary }) {
 
   return (
     <section className="rounded-lg border border-[var(--border)] bg-white p-4">
-      <h2 className="text-base font-semibold">Items By Stock Status</h2>
+      <h2 className="text-base font-semibold">Item-Locations By Stock Status</h2>
       <div className="mt-3 h-64">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>

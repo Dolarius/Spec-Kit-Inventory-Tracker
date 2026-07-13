@@ -4,25 +4,25 @@ import type { DashboardSummary } from "@/types/inventory";
 export function DashboardSummaryCards({ summary }: { summary: DashboardSummary }) {
   const cards = [
     {
-      label: "Red items",
+      label: "Red rows",
       value: summary.redCount,
       icon: AlertTriangle,
       className: "border-red-200 bg-red-50 text-red-900",
     },
     {
-      label: "Yellow items",
+      label: "Yellow rows",
       value: summary.yellowCount,
       icon: CircleGauge,
       className: "border-amber-200 bg-amber-50 text-amber-900",
     },
     {
-      label: "Normal items",
+      label: "Normal rows",
       value: summary.normalCount,
       icon: CheckCircle2,
       className: "border-emerald-200 bg-emerald-50 text-emerald-900",
     },
     {
-      label: "Active items",
+      label: "Active rows",
       value: summary.totalActiveItems,
       icon: Package,
       className: "border-slate-200 bg-white text-slate-900",

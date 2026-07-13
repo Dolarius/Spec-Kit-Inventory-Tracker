@@ -20,6 +20,18 @@ export function canViewReorderAttention(role: Role) {
   return role === "Admin" || role === "Manager" || role === "Purchasing";
 }
 
+export function canTransferStock(role: Role) {
+  return role === "Admin" || role === "Manager";
+}
+
+export function canSubmitPhysicalCounts(role: Role) {
+  return role === "Admin" || role === "Manager" || role === "Staff";
+}
+
+export function canReviewReconciliations(role: Role) {
+  return role === "Admin" || role === "Manager";
+}
+
 export function canDeleteMovementHistory() {
   return false;
 }

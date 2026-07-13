@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "Build the Restaurant Inventory Tracker MVP from the business docs as a Spec Kit-driven experiment. The app must help a single-location restaurant manage inventory items, stock quantities, low-stock status, movement history, role-aware behavior, dashboard visibility, and toast notifications while preserving assumptions and open decisions."
+**Input**: User description: "Build the Restaurant Inventory Tracker MVP from the business docs as a Spec Kit-driven experiment. The app must help a restaurant manage inventory items, stock quantities, low-stock status, movement history, role-aware behavior, dashboard visibility, and toast notifications while preserving assumptions and open decisions. Amendment 2026-07-09: Persist inventory changes between page refreshes and local dev-server restarts using local/demo persistence, without introducing production database persistence or changing existing business rules. Amendment 2026-07-10: Support two locations, Main Kitchen and Patio Bar, with location-specific quantities/status, transfers, end-of-day physical counts, and reconciliation approval."
 
 ## Source Traceability *(mandatory)*
 
@@ -44,6 +44,14 @@
   - MVP boundaries map to FR-033 through FR-036, BRD out-of-scope items,
     MVP Definition out-of-scope items, Product Brief MVP scope, and US-028
     through US-030.
+  - Local/demo persistence maps to FR-076 through FR-079, BRC-060 through
+    BRC-064, US-031, the MVP Definition local persistence amendment, the
+    Spec Kit implementation brief Data And Persistence amendment, and the
+    Inventory State Snapshot domain concept.
+  - Multi-location operations map to FR-080 through FR-093, BRC-065 through
+    BRC-075, US-032 through US-036, the Domain Model Location Inventory,
+    Stock Transfer, Physical Count, and Reconciliation concepts, and the
+    second major amendment dated 2026-07-10.
 
 ## Clarifications
 
@@ -54,6 +62,39 @@
 - Q: Who can delete movement history in the MVP? -> A: No one can delete movement history in the MVP.
 - Q: Which visual summary should the MVP dashboard include? -> A: Items by stock status.
 - Q: How should yellow stock status be calculated for the MVP? -> A: Yellow means current quantity is above threshold and within 20% of threshold.
+
+### Amendment 2026-07-09
+
+- The MVP should persist inventory items, current quantities, active/inactive
+  item state, item create/edit/remove changes, and stock movement history
+  between page refreshes and local development server restarts.
+- Persistence is explicitly local/demo scope. It does not introduce production
+  database persistence, an external database, an ORM, real authentication, a
+  separate backend service, integrations, automated reordering, or barcode
+  scanning.
+- Existing business rules remain unchanged after persisted state is restored.
+
+### Amendment 2026-07-10
+
+- The MVP supports two local/demo restaurant locations: Main Kitchen and Patio
+  Bar.
+- Inventory quantities and stock status are location-specific. The same item
+  can exist at both locations with different quantities and different
+  red/yellow/normal status.
+- Manager/Admin users can transfer stock between locations. Transfers create
+  two visibly linked append-only movement entries and block negative source
+  stock.
+- Staff users can submit end-of-day physical counts per item and location.
+  Counts do not immediately change stock. Count differences create pending
+  reconciliations.
+- Manager/Admin users can approve or reject pending reconciliations. Approved
+  reconciliations create append-only Adjusted movement history and update
+  location-specific quantity. Rejected reconciliations do not change quantity
+  or create stock adjustment movements.
+  Staff users must not approve their own submitted count.
+- Local/demo JSON persistence now preserves locations, location-specific
+  quantities, transfers, submitted physical counts, and pending/approved/rejected
+  reconciliations in addition to the first persistence amendment scope.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -242,11 +283,104 @@ single meaningful toast appears with the item name and reason.
    continues viewing the app, **Then** identical warning toasts do not repeat
    constantly.
 
+---
+
+### User Story 7 - Continue Work After Refresh Or Local Restart (Priority: P1)
+
+As a Manager or Owner reviewing the MVP, I want inventory changes to remain
+available after a refresh or local demo restart so that the tracker behaves
+like a usable daily inventory record instead of a temporary screen state.
+
+**Why this priority**: The amendment directly affects trust in every core
+workflow. Inventory visibility, catalog management, and movement accountability
+are less useful if changes disappear during normal demo review.
+
+**Manual Validation**: The owner can create or edit an item, record stock
+movements, deactivate or remove an item according to the existing rules, refresh
+the app, restart the local demo, and confirm that the inventory list, current
+quantities, active/inactive state, and movement history still reflect the saved
+changes.
+
+**Acceptance Scenarios**:
+
+1. **Given** a Manager creates or edits an inventory item, **When** the app is
+   refreshed or the local demo is restarted, **Then** the item catalog still
+   reflects that change.
+2. **Given** a user records stock quantity changes with movement reasons,
+   **When** the app is refreshed or the local demo is restarted, **Then** the
+   current quantities and matching movement history entries remain available.
+3. **Given** an item with movement history is removed according to MVP rules,
+   **When** the app is refreshed or the local demo is restarted, **Then** the
+   item remains inactive or hidden and its movement history remains available.
+4. **Given** an item without movement history is deleted by an authorized
+   Manager or Admin, **When** the app is refreshed or the local demo is
+   restarted, **Then** the deleted item does not reappear.
+5. **Given** persisted state is restored, **When** the user continues working,
+   **Then** negative-stock blocking, append-only movement history, role-aware
+   behavior, stock status logic, and toast behavior remain unchanged.
+
+---
+
+### User Story 8 - Manage Multi-Location Inventory, Transfers, And Counts (Priority: P1)
+
+As a restaurant operator, I want Main Kitchen and Patio Bar inventory to be
+tracked separately so that location-specific shortages, transfers, and
+end-of-day count differences are visible and accountable.
+
+**Why this priority**: The second major amendment intentionally expands the
+domain model and workflow surface to compare how the direct business-doc to
+Spec Kit project absorbs a larger change after the MVP and persistence
+amendment.
+
+**Manual Validation**: The owner can switch between Main Kitchen, Patio Bar,
+and an all-location view; perform a Manager/Admin transfer; submit a Staff
+physical count; approve and reject reconciliations; refresh or restart the
+local demo; and confirm location quantities, movement history, and
+reconciliation state persist.
+
+**Acceptance Scenarios**:
+
+1. **Given** the same item exists at Main Kitchen and Patio Bar, **When** a user
+   reviews inventory, **Then** each location shows its own quantity and
+   red/yellow/normal status.
+2. **Given** a Purchasing user reviews reorder attention, **When** they choose
+   Main Kitchen, Patio Bar, or all locations, **Then** red and yellow items are
+   visible for that location scope.
+3. **Given** a Manager/Admin transfers stock between locations, **When** the
+   transfer is saved, **Then** the source quantity decreases, the destination
+   quantity increases, and two linked movement entries are created.
+4. **Given** a transfer would make source quantity negative, **When** a
+   Manager/Admin attempts it, **Then** the transfer is blocked and no movement
+   entries are created.
+5. **Given** a Staff user submits an end-of-day physical count, **When** the
+   count differs from expected stock, **Then** stock quantity does not change
+   immediately and a pending reconciliation is created.
+6. **Given** a Manager/Admin approves a pending reconciliation, **When** the
+   approval is saved, **Then** location-specific quantity updates and an
+   append-only Adjusted movement is created.
+7. **Given** a Manager/Admin rejects a pending reconciliation, **When** the
+   rejection is saved, **Then** quantity remains unchanged and no stock
+   adjustment movement is created.
+8. **Given** the count submitter is a Staff user, **When** that same Staff user
+   attempts to approve the reconciliation, **Then** approval is blocked.
+9. **Given** transfers, counts, and reconciliations exist, **When** the app is
+   refreshed or the local demo is restarted, **Then** locations,
+   location-specific quantities, movement links, counts, and reconciliation
+   statuses remain available.
+
 ### Edge Cases
 
 - A stock decrease would make quantity negative and must be blocked.
+- A transfer would make source location quantity negative and must be blocked.
+- A transfer source and destination are the same location.
+- A transfer creates only one side of linked movement history.
+- Reorder attention is filtered to one location but accidentally uses global quantity.
 - A quantity update is submitted without a movement reason.
 - A correction is needed because physical count differs from recorded count.
+- A physical count matches expected stock and should not create an adjustment.
+- A physical count differs from expected stock and should not immediately change quantity.
+- A Staff user attempts to approve their own submitted count.
+- A rejected reconciliation accidentally creates an adjustment movement.
 - A red item also qualifies for yellow by the warning calculation.
 - A user tries to remove an inventory item that has movement history.
 - A user tries to delete an item that has no movement history.
@@ -256,6 +390,11 @@ single meaningful toast appears with the item name and reason.
 - Dashboard-load toast behavior may create repeated notification noise.
 - An item uses a unit that staff understand differently from purchasing units.
 - Waste and spoilage may need to be separate reasons later.
+- A refresh happens immediately after an item or stock change is saved.
+- The local demo is stopped and restarted after catalog and movement changes.
+- Restored local demo state contains inactive items that should remain hidden
+  from active inventory views while history remains available.
+- Restored local demo state must not create duplicate movement history entries.
 
 ## Requirements *(mandatory)*
 
@@ -333,23 +472,71 @@ single meaningful toast appears with the item name and reason.
 - **FR-033**: The system MUST use restaurant-friendly domain language from the
   business docs, including Inventory Item, Stock Movement, Movement Reason,
   Low-Stock Threshold, Stock Status, and Reorder Attention.
-- **FR-034**: The MVP MUST work for one restaurant location without requiring
-  barcode scanning, POS integration, accounting integration, supplier purchase
-  orders, automated reordering, multi-location inventory, recipe costing,
-  expiration tracking, real authentication, or database persistence.
+- **FR-034**: The MVP MUST work for two local/demo restaurant locations without
+  requiring barcode scanning, POS integration, accounting integration,
+  supplier purchase orders, automated reordering, multi-tenant support,
+  production deployment infrastructure, recipe costing, expiration tracking,
+  real authentication, or database persistence.
 - **FR-035**: The system MUST support practical manual stock updates that may
   occur during prep, after service, at receiving time, or at end-of-day review.
 - **FR-036**: The system MUST preserve unresolved business decisions as visible
   assumptions or open questions until the owner finalizes them.
+- **FR-037**: The system MUST preserve MVP inventory state between page
+  refreshes and local development demo restarts.
+- **FR-038**: Preserved inventory state MUST include inventory items, current
+  quantities, active or inactive item state, item create/edit/remove changes,
+  and stock movement history.
+- **FR-039**: Restoring preserved state MUST NOT delete, rewrite, duplicate, or
+  silently collapse movement history entries.
+- **FR-040**: Restoring preserved state MUST continue to enforce negative-stock
+  blocking, item deletion or deactivation rules, append-only movement history,
+  role-aware behavior, stock status logic, and toast behavior.
+- **FR-041**: Local/demo persistence MUST NOT require an external database,
+  ORM, real authentication, backend service separate from the app,
+  POS/accounting/supplier integration, automated reordering, or barcode
+  scanning.
+- **FR-042**: The system MUST support two local/demo restaurant locations:
+  Main Kitchen and Patio Bar.
+- **FR-043**: Inventory quantities MUST be location-specific rather than stored
+  only as one global quantity per item.
+- **FR-044**: Stock status MUST be calculated per location using the
+  location-specific quantity and the item's low-stock threshold.
+- **FR-045**: Purchasing and Manager/Admin users MUST be able to review reorder
+  attention for Main Kitchen, Patio Bar, and all locations.
+- **FR-046**: Manager/Admin users MUST be able to transfer stock between Main
+  Kitchen and Patio Bar.
+- **FR-047**: A transfer MUST decrease the source location and increase the
+  destination location for the same inventory item.
+- **FR-048**: A transfer MUST create two append-only movement entries that are
+  visibly linked as one transfer.
+- **FR-049**: A transfer MUST be blocked when it would make the source location
+  quantity negative.
+- **FR-050**: Staff users MUST be able to submit end-of-day physical counts per
+  item and location.
+- **FR-051**: Submitted physical counts MUST NOT immediately change
+  location-specific quantity.
+- **FR-052**: Count differences MUST create pending reconciliation records.
+- **FR-053**: Manager/Admin users MUST be able to approve or reject pending
+  reconciliations.
+- **FR-054**: Staff users MUST NOT approve their own submitted count.
+- **FR-055**: Approved reconciliations MUST update location-specific quantity
+  and create append-only Adjusted movement history.
+- **FR-056**: Rejected reconciliations MUST NOT change quantity and MUST NOT
+  create stock adjustment movements.
+- **FR-057**: Local/demo persistence MUST preserve locations, location-specific
+  quantities, stock transfer history, submitted physical counts, and
+  pending/approved/rejected reconciliations.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Restaurant Location**: The single restaurant location using the inventory
-  tracker for MVP scope.
+- **Restaurant Location**: Main Kitchen or Patio Bar, the two local/demo
+  locations using the inventory tracker for MVP scope.
 - **Inventory Item**: A trackable restaurant item such as an ingredient,
   consumable, beverage, cleaning supply, packaging item, or product for sale.
-  Key business attributes include name, category, unit of measure, current
-  quantity, low-stock threshold, stock status, and movement history.
+  Key business attributes include name, category, unit of measure,
+  low-stock threshold, active/inactive state, and movement history.
+- **Location Inventory**: The location-specific quantity for one Inventory Item
+  at one Restaurant Location.
 - **Item Category**: A restaurant-friendly grouping such as Ingredient, Raw
   material, Consumable, Beverage, Product for sale, or Cleaning supply.
 - **Unit Of Measure**: The primary unit used to count an item in the MVP, such
@@ -357,8 +544,14 @@ single meaningful toast appears with the item name and reason.
 - **Stock Status**: The item's current attention state: Normal, Yellow warning,
   or Red low stock.
 - **Stock Movement**: A recorded explanation for a quantity change, including
-  item, quantity change, movement reason, responsible user, time, and optional
-  note.
+  item, location, quantity change, movement reason, responsible user, time,
+  optional note, and optional transfer linkage.
+- **Stock Transfer**: A Manager/Admin workflow that moves quantity between two
+  locations and creates linked source and destination movements.
+- **Physical Count**: A Staff-submitted end-of-day count for an item at a
+  location that does not immediately change stock.
+- **Reconciliation**: A pending, approved, or rejected review record for a
+  physical count discrepancy.
 - **Movement Reason**: The business reason for a stock movement, including
   Received, Used, Sold, Wasted, Adjusted, and Returned to stock.
 - **User**: A person represented in the inventory workflow as the responsible
@@ -371,6 +564,10 @@ single meaningful toast appears with the item name and reason.
   yellow or red attention status.
 - **Reorder Attention**: The set of yellow and red items that Managers or
   Purchasing users review for restocking decisions.
+- **Inventory State Snapshot**: The preserved local/demo inventory state used
+  for MVP review, including inventory items, locations, location quantities,
+  active/inactive state, stock movement history, submitted physical counts,
+  and reconciliations. It is not a production database model.
 
 ## Success Criteria *(mandatory)*
 
@@ -393,13 +590,29 @@ single meaningful toast appears with the item name and reason.
   items.
 - **SC-008**: Owner review confirms the MVP excludes out-of-scope integrations
   and advanced workflows while still supporting day-to-day inventory tracking.
+- **SC-009**: After creating or editing an item, recording at least one stock
+  movement, and removing at least one item according to MVP rules, the owner can
+  refresh the app and restart the local demo once and still find the expected
+  item state, current quantities, and movement history.
+- **SC-010**: During manual review, a Purchasing or Manager user can identify
+  red and yellow items for Main Kitchen, Patio Bar, and all locations.
+- **SC-011**: During manual review, a Manager/Admin can transfer stock between
+  locations and find two linked movement history entries.
+- **SC-012**: During manual review, Staff can submit a physical count
+  discrepancy and Manager/Admin can approve or reject the pending reconciliation
+  with the expected stock and movement-history outcome.
 
 ## Assumptions
 
-- The first version supports one restaurant location.
-- Mock or local sample data is acceptable for the first MVP review.
+- The amended MVP supports two local/demo restaurant locations: Main Kitchen
+  and Patio Bar.
+- Mock or local sample data remains acceptable as initial seed data, but
+  owner-made demo changes should be preserved after refreshes and local demo
+  restarts.
 - Full authentication is not required; role simulation is acceptable for MVP
   demonstration.
+- Persistence is local/demo scope only and does not imply production database
+  persistence.
 - Each inventory item uses one primary unit of measure in the MVP.
 - Yellow status means current quantity is above the low-stock threshold and
   within 20% of that threshold.

@@ -106,7 +106,7 @@ export function ItemForm({ editingItem, canManage, onSubmitItem, onCancelEdit }:
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="grid gap-1 text-sm font-medium">
-            Current Quantity
+            {editingItem ? "Current Quantity" : "Starting Quantity For Selected Location"}
             <input
               className="rounded-md border border-[var(--border)] px-3 py-2"
               disabled={!canManage || Boolean(editingItem)}

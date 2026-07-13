@@ -1,9 +1,26 @@
-import type { InventoryItem, InventoryUser, RestaurantLocation, StockMovement } from "@/types/inventory";
+import type {
+  InventoryItem,
+  InventoryUser,
+  LocationInventory,
+  PhysicalCount,
+  Reconciliation,
+  RestaurantLocation,
+  StockMovement,
+  StockTransfer,
+} from "@/types/inventory";
 
-export const restaurantLocation: RestaurantLocation = {
-  id: "loc-main",
-  name: "Main Restaurant",
-};
+export const restaurantLocations: RestaurantLocation[] = [
+  {
+    id: "loc-main",
+    name: "Main Kitchen",
+  },
+  {
+    id: "loc-patio",
+    name: "Patio Bar",
+  },
+];
+
+export const restaurantLocation = restaurantLocations[0];
 
 export const seedUsers: InventoryUser[] = [
   { id: "user-admin", name: "Alex Owner", role: "Admin" },
@@ -18,29 +35,26 @@ export const seedInventoryItems: InventoryItem[] = [
     name: "Tomatoes",
     category: "Ingredient",
     unit: "kg",
-    currentQuantity: 8,
     lowStockThreshold: 10,
     isActive: true,
     createdAt: "2026-07-07T07:30:00.000Z",
-    updatedAt: "2026-07-07T07:30:00.000Z",
+    updatedAt: "2026-07-09T15:04:28.394Z",
   },
   {
     id: "item-mozzarella",
     name: "Mozzarella",
     category: "Ingredient",
     unit: "kg",
-    currentQuantity: 12,
     lowStockThreshold: 10,
     isActive: true,
     createdAt: "2026-07-07T07:35:00.000Z",
-    updatedAt: "2026-07-07T07:35:00.000Z",
+    updatedAt: "2026-07-09T15:05:06.757Z",
   },
   {
     id: "item-flour",
     name: "Flour",
     category: "Raw material",
     unit: "kg",
-    currentQuantity: 42,
     lowStockThreshold: 15,
     isActive: true,
     createdAt: "2026-07-07T07:40:00.000Z",
@@ -51,7 +65,6 @@ export const seedInventoryItems: InventoryItem[] = [
     name: "Bottled water",
     category: "Beverage",
     unit: "bottles",
-    currentQuantity: 96,
     lowStockThreshold: 80,
     isActive: true,
     createdAt: "2026-07-07T07:45:00.000Z",
@@ -62,7 +75,6 @@ export const seedInventoryItems: InventoryItem[] = [
     name: "Takeout boxes",
     category: "Consumable",
     unit: "pieces",
-    currentQuantity: 170,
     lowStockThreshold: 100,
     isActive: true,
     createdAt: "2026-07-07T07:50:00.000Z",
@@ -73,7 +85,6 @@ export const seedInventoryItems: InventoryItem[] = [
     name: "Cleaning spray",
     category: "Cleaning supply",
     unit: "pieces",
-    currentQuantity: 5,
     lowStockThreshold: 4,
     isActive: true,
     createdAt: "2026-07-07T07:55:00.000Z",
@@ -81,11 +92,58 @@ export const seedInventoryItems: InventoryItem[] = [
   },
 ];
 
+export const seedLocationQuantities: LocationInventory[] = [
+  { itemId: "item-tomatoes", locationId: "loc-main", currentQuantity: 17.97, updatedAt: "2026-07-09T15:04:28.394Z" },
+  { itemId: "item-tomatoes", locationId: "loc-patio", currentQuantity: 6, updatedAt: "2026-07-07T07:30:00.000Z" },
+  { itemId: "item-mozzarella", locationId: "loc-main", currentQuantity: 22, updatedAt: "2026-07-09T15:05:06.757Z" },
+  { itemId: "item-mozzarella", locationId: "loc-patio", currentQuantity: 4, updatedAt: "2026-07-07T07:35:00.000Z" },
+  { itemId: "item-flour", locationId: "loc-main", currentQuantity: 42, updatedAt: "2026-07-07T14:05:00.000Z" },
+  { itemId: "item-flour", locationId: "loc-patio", currentQuantity: 8, updatedAt: "2026-07-07T07:40:00.000Z" },
+  { itemId: "item-water", locationId: "loc-main", currentQuantity: 96, updatedAt: "2026-07-07T12:20:00.000Z" },
+  { itemId: "item-water", locationId: "loc-patio", currentQuantity: 34, updatedAt: "2026-07-07T07:45:00.000Z" },
+  { itemId: "item-boxes", locationId: "loc-main", currentQuantity: 170, updatedAt: "2026-07-07T07:50:00.000Z" },
+  { itemId: "item-boxes", locationId: "loc-patio", currentQuantity: 48, updatedAt: "2026-07-07T07:50:00.000Z" },
+  { itemId: "item-cleaner", locationId: "loc-main", currentQuantity: 5, updatedAt: "2026-07-07T07:55:00.000Z" },
+  { itemId: "item-cleaner", locationId: "loc-patio", currentQuantity: 2, updatedAt: "2026-07-07T07:55:00.000Z" },
+];
+
 export const seedMovements: StockMovement[] = [
+  {
+    id: "mov-1783609506757-2e7pwq",
+    itemId: "item-mozzarella",
+    locationId: "loc-main",
+    itemNameSnapshot: "Mozzarella",
+    locationNameSnapshot: "Main Kitchen",
+    quantityChange: 10,
+    quantityBefore: 12,
+    quantityAfter: 22,
+    reason: "Received",
+    responsibleUserId: "user-manager",
+    responsibleUserName: "Mara Manager",
+    timestamp: "2026-07-09T15:05:06.757Z",
+    note: "Restock on mozza",
+  },
+  {
+    id: "mov-1783609468395-9iljvx",
+    itemId: "item-tomatoes",
+    locationId: "loc-main",
+    itemNameSnapshot: "Tomatoes",
+    locationNameSnapshot: "Main Kitchen",
+    quantityChange: 9.97,
+    quantityBefore: 8,
+    quantityAfter: 17.97,
+    reason: "Received",
+    responsibleUserId: "user-manager",
+    responsibleUserName: "Mara Manager",
+    timestamp: "2026-07-09T15:04:28.394Z",
+    note: "Restock on tomatoes",
+  },
   {
     id: "mov-001",
     itemId: "item-tomatoes",
+    locationId: "loc-main",
     itemNameSnapshot: "Tomatoes",
+    locationNameSnapshot: "Main Kitchen",
     quantityChange: -4,
     quantityBefore: 12,
     quantityAfter: 8,
@@ -98,7 +156,9 @@ export const seedMovements: StockMovement[] = [
   {
     id: "mov-002",
     itemId: "item-water",
+    locationId: "loc-main",
     itemNameSnapshot: "Bottled water",
+    locationNameSnapshot: "Main Kitchen",
     quantityChange: -24,
     quantityBefore: 120,
     quantityAfter: 96,
@@ -110,7 +170,9 @@ export const seedMovements: StockMovement[] = [
   {
     id: "mov-003",
     itemId: "item-flour",
+    locationId: "loc-main",
     itemNameSnapshot: "Flour",
+    locationNameSnapshot: "Main Kitchen",
     quantityChange: 20,
     quantityBefore: 22,
     quantityAfter: 42,
@@ -119,5 +181,36 @@ export const seedMovements: StockMovement[] = [
     responsibleUserName: "Mara Manager",
     timestamp: "2026-07-07T14:05:00.000Z",
     note: "Supplier delivery",
+  },
+];
+
+export const seedTransfers: StockTransfer[] = [];
+
+export const seedPhysicalCounts: PhysicalCount[] = [
+  {
+    id: "count-001",
+    itemId: "item-water",
+    locationId: "loc-patio",
+    expectedQuantity: 36,
+    countedQuantity: 34,
+    submittedByUserId: "user-staff",
+    submittedByUserName: "Ion Staff",
+    submittedAt: "2026-07-07T21:10:00.000Z",
+    note: "End-of-day patio bar count",
+  },
+];
+
+export const seedReconciliations: Reconciliation[] = [
+  {
+    id: "rec-001",
+    physicalCountId: "count-001",
+    itemId: "item-water",
+    locationId: "loc-patio",
+    expectedQuantity: 36,
+    countedQuantity: 34,
+    adjustmentQuantity: -2,
+    status: "Pending",
+    submittedByUserId: "user-staff",
+    note: "Review patio water count variance",
   },
 ];

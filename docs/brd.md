@@ -12,7 +12,7 @@ The restaurant currently relies on spreadsheets to track inventory. The spreadsh
 
 The business needs a simple web-based inventory system that helps staff maintain stock information, helps managers prevent stockouts, and helps the owner understand why inventory changed.
 
-The first version should support one restaurant location and should be useful without point-of-sale integration, accounting integration, supplier purchasing workflows, or barcode scanning.
+The amended MVP should support two local/demo restaurant locations, Main Kitchen and Patio Bar, and should be useful without point-of-sale integration, accounting integration, supplier purchasing workflows, production multi-site infrastructure, or barcode scanning.
 
 ## 3. Business Objectives
 
@@ -50,9 +50,9 @@ The Purchasing user needs to see what items need reorder attention. In a small r
 
 The MVP is expected to include:
 
-1. Single restaurant location
+1. Two local/demo restaurant locations: Main Kitchen and Patio Bar
 2. Inventory item catalog
-3. Current stock quantities
+3. Location-specific stock quantities
 4. Item categories
 5. Units of measure
 6. Low-stock thresholds
@@ -78,20 +78,20 @@ The MVP is not expected to include:
 4. Supplier purchase orders
 5. Automated reordering
 6. AI demand forecasting
-7. Multi-location inventory
+7. Multi-tenant or production multi-site infrastructure
 8. Recipe costing
 9. Expiration tracking
 10. Batch or lot tracking
 11. Dedicated mobile app
 12. Offline mode
 13. Automated supplier ordering
-14. Advanced approval workflows
+14. Production approval workflows beyond local/demo count reconciliation
 
 ## 6. Business Workflows
 
 ### Inventory Setup
 
-Managers or Admins create inventory items with enough information for staff to recognize the item, understand its category and unit, see its current quantity, and know when it is considered low stock.
+Managers or Admins create inventory items with enough information for staff to recognize the item, understand its category and unit, see its current quantity per location, and know when it is considered low stock.
 
 The item catalog should support restaurant inventory such as ingredients, raw materials, consumables, and products for sale.
 
@@ -185,7 +185,7 @@ BRD-023: Stock corrections should require an explanation.
 
 BRD-024: The system should help users identify what needs attention before service begins.
 
-BRD-025: The first version should support one restaurant location.
+BRD-025: The amended MVP should support Main Kitchen and Patio Bar as two local/demo restaurant locations.
 
 ## 8. Reporting And Visibility Needs
 
@@ -193,7 +193,7 @@ The MVP should provide simple visibility rather than advanced reporting.
 
 The business needs to see:
 
-1. Current stock levels
+1. Current stock levels by location
 2. Items at or below threshold
 3. Items near threshold
 4. Recent stock movements
