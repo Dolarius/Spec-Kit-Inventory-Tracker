@@ -12,6 +12,16 @@
   ],
   "items": [
     {
+      "id": "item-1783949671968-i1e17x",
+      "name": "Salt",
+      "category": "Raw material",
+      "unit": "kg",
+      "lowStockThreshold": 10,
+      "isActive": true,
+      "createdAt": "2026-07-13T13:34:31.968Z",
+      "updatedAt": "2026-07-13T13:34:31.968Z"
+    },
+    {
       "id": "item-tomatoes",
       "name": "Tomatoes",
       "category": "Ingredient",
@@ -19,7 +29,7 @@
       "lowStockThreshold": 10,
       "isActive": true,
       "createdAt": "2026-07-07T07:30:00.000Z",
-      "updatedAt": "2026-07-09T15:04:28.394Z"
+      "updatedAt": "2026-07-13T12:59:08.333Z"
     },
     {
       "id": "item-mozzarella",
@@ -74,6 +84,18 @@
   ],
   "locationQuantities": [
     {
+      "itemId": "item-1783949671968-i1e17x",
+      "locationId": "loc-main",
+      "currentQuantity": 50,
+      "updatedAt": "2026-07-13T13:34:31.968Z"
+    },
+    {
+      "itemId": "item-1783949671968-i1e17x",
+      "locationId": "loc-patio",
+      "currentQuantity": 0,
+      "updatedAt": "2026-07-13T13:34:31.968Z"
+    },
+    {
       "itemId": "item-tomatoes",
       "locationId": "loc-main",
       "currentQuantity": 17.97,
@@ -124,8 +146,8 @@
     {
       "itemId": "item-boxes",
       "locationId": "loc-main",
-      "currentQuantity": 60,
-      "updatedAt": "2026-07-13T08:38:41.527Z"
+      "currentQuantity": 120,
+      "updatedAt": "2026-07-13T13:33:40.180Z"
     },
     {
       "itemId": "item-boxes",
@@ -147,6 +169,21 @@
     }
   ],
   "movements": [
+    {
+      "id": "mov-1783949620181-9ghzrp",
+      "itemId": "item-boxes",
+      "locationId": "loc-main",
+      "itemNameSnapshot": "Takeout boxes",
+      "locationNameSnapshot": "Main Kitchen",
+      "quantityChange": 60,
+      "quantityBefore": 60,
+      "quantityAfter": 120,
+      "reason": "Received",
+      "responsibleUserId": "user-admin",
+      "responsibleUserName": "Alex Owner",
+      "timestamp": "2026-07-13T13:33:40.180Z",
+      "note": "Restock"
+    },
     {
       "id": "mov-1783932009225-s0hbko",
       "itemId": "item-water",
@@ -384,5 +421,5 @@
       "note": "Review patio water count variance"
     }
   ],
-  "updatedAt": "2026-07-13T08:40:09.246Z"
+  "updatedAt": "2026-07-13T13:34:31.985Z"
 }

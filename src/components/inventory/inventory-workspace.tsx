@@ -86,10 +86,6 @@ export function InventoryWorkspace() {
     () => getActiveItems(items, restaurantLocations, locationQuantities, locationScope),
     [items, locationQuantities, locationScope],
   );
-  const allRows = useMemo(
-    () => getActiveItems(items, restaurantLocations, locationQuantities, "all"),
-    [items, locationQuantities],
-  );
   const inactiveItems = useMemo(() => items.filter((item) => !item.isActive), [items]);
   const summary = useMemo(
     () => buildDashboardSummary(activeRows, movements, locationScope),
@@ -485,7 +481,7 @@ export function InventoryWorkspace() {
 
             <div className="grid gap-5 lg:grid-cols-2">
               <StockUpdateForm
-                items={allRows}
+                items={activeCatalogItems}
                 locations={restaurantLocations}
                 users={seedUsers.filter((user) => user.role !== "Purchasing")}
                 selectedItemId={selectedItemId}

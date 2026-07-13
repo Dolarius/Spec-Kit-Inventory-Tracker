@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import type { InventoryItemWithStatus, InventoryUser, RestaurantLocation, StockMovementInput } from "@/types/inventory";
+import type { InventoryItem, InventoryUser, RestaurantLocation, StockMovementInput } from "@/types/inventory";
 import { MOVEMENT_REASON_OPTIONS, getReasonDirection } from "@/domain/movement-reasons";
 import { stockMovementSchema } from "@/domain/validation";
 
 interface StockUpdateFormProps {
-  items: InventoryItemWithStatus[];
+  items: InventoryItem[];
   locations: RestaurantLocation[];
   users: InventoryUser[];
   selectedItemId?: string;
@@ -33,7 +33,7 @@ export function StockUpdateForm({
   const { register, handleSubmit, reset, control } = useForm<StockMovementInput>({
     defaultValues: {
       itemId: selectedItemId ?? items[0]?.id ?? "",
-      locationId: selectedLocationId ?? items[0]?.locationId ?? locations[0]?.id ?? "",
+      locationId: selectedLocationId ?? locations[0]?.id ?? "",
       responsibleUserId: activeUser.id,
       reason: "Used",
       quantityChange: -1,
@@ -41,7 +41,7 @@ export function StockUpdateForm({
     },
     values: {
       itemId: selectedItemId ?? items[0]?.id ?? "",
-      locationId: selectedLocationId ?? items[0]?.locationId ?? locations[0]?.id ?? "",
+      locationId: selectedLocationId ?? locations[0]?.id ?? "",
       responsibleUserId: activeUser.id,
       reason: "Used",
       quantityChange: -1,
